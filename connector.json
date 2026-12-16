@@ -1,0 +1,106 @@
+{
+  "contract": "https/read-v1",
+  "provider": "argo",
+  "headers": {
+    "cod-prodotto": "WSX",
+    "argo-client-version": "4.54.2",
+    "argo-smart-version": "2.5.1",
+    "x-toolkit": "classic",
+    "x-build": "(build:20251209)"
+  },
+  "bootstrap": "profile",
+  "routes": {
+    "profile": {
+      "method": "POST",
+      "url": "https://didattica.portaleargo.it/wsxrest/api/rest/login",
+      "body": {},
+      "cache": true,
+      "expect": {
+        "success": true,
+        "codcli": {
+          "$equals": "schoolCode"
+        },
+        "annoScolastico": {
+          "$equals": "schoolYear"
+        },
+        "ruoli": {
+          "$any": [
+            "wsx.doc",
+            "scr.doc"
+          ]
+        }
+      },
+      "session": {
+        "x-auth-token": "uid",
+        "anno-scolastico": {
+          "context": "schoolYear"
+        }
+      },
+      "return": {
+        "success": "scalar",
+        "codcli": "scalar",
+        "annoScolastico": "scalar"
+      }
+    },
+    "classes": {
+      "method": "POST",
+      "url": "https://didattica.portaleargo.it/wsxrest/api/rest/dashboard/loaddati",
+      "body": {
+        "data": {
+          "$context": "date"
+        }
+      },
+      "cache": true,
+      "expect": {
+        "success": true
+      },
+      "return": {
+        "success": "scalar",
+        "data": {
+          "classi": [
+            {
+              "pk": "scalar",
+              "desDenominazione": "scalar",
+              "desSezione": "scalar",
+              "specializzazione": "scalar"
+            }
+          ]
+        }
+      }
+    },
+    "calendar": {
+      "method": "POST",
+      "url": "https://didattica.portaleargo.it/wsxrest/api/rest/calendario/eventi",
+      "body": {
+        "classiMaterie": [
+          {
+            "pk": {
+              "$member": "classes.data.classi.pk"
+            },
+            "pkMateria": null
+          }
+        ],
+        "data": {
+          "$context": "date"
+        },
+        "mostraTutti": true
+      },
+      "expect": {
+        "success": true
+      },
+      "return": {
+        "success": "scalar",
+        "data": [
+          {
+            "id": "scalar",
+            "startDate": "scalar",
+            "title": "scalar",
+            "description": "scalar",
+            "docente": "scalar",
+            "flgVisibileFamiglia": "scalar"
+          }
+        ]
+      }
+    }
+  }
+}
