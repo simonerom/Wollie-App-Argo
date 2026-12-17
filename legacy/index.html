@@ -1,0 +1,173 @@
+<style>
+* { box-sizing:border-box }
+:root { --ink:#19233b; --quiet:#606e89; --border:#dfe4ee; --brand:#5343cb; --pale:#eeebff;
+  font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink); background:#f6f7fb }
+body { margin:0 }
+header { background:white; border-bottom:1px solid var(--border) }
+.wrap { width:min(1090px,100%); margin:auto; padding:0 32px }
+.bar,.row { display:flex; align-items:center; gap:12px }
+.bar { padding-block:19px; justify-content:space-between }
+.symbol { display:grid; place-items:center; width:40px;height:40px;border-radius:12px; background:var(--brand);color:white }
+svg { flex-shrink:0; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
+.symbol svg { width:26px;height:26px }
+strong { font-size:23px; letter-spacing:-.7px }
+.sample { padding:7px 10px; background:#fff3dc; color:#845013; border-radius:7px; font-size:13px; font-weight:600 }
+button,select { color:inherit; font:inherit; cursor:pointer; border:none; background:none }
+button:focus-visible,select:focus-visible { outline:3px solid #9487ff; outline-offset:3px }
+.school { min-width:0; position:relative; gap:10px; color:var(--brand); border:1px solid var(--border); border-radius:11px; padding:0 14px; background:white }
+select { line-height:1.4; padding:11px 0; color:var(--ink); font-weight:600; padding-right:22px; appearance:none; min-width:0; max-width:100%; text-overflow:ellipsis }
+.school svg:last-child { position:absolute; right:12px; pointer-events:none; width:16px }
+.banner { font-size:14px; color:var(--quiet); margin:28px 0 24px; gap:9px; flex-wrap:wrap }
+.banner svg { width:17px }
+.separator { width:4px; height:4px; background:#b3bbcf;border-radius:50% }
+.layout { display:grid; grid-template-columns:258px minmax(0,1fr); gap:34px; padding-bottom:40px; align-items:start }
+nav { background:white; border:1px solid var(--border); padding:18px 10px 12px; border-radius:18px }
+.eyebrow { font-weight:680; font-size:12px; line-height:1.6; letter-spacing:1.25px; color:var(--quiet); text-transform:uppercase }
+nav .eyebrow { margin:0 10px 14px }
+#classes { display:flex; flex-direction:column; gap:6px }
+.tab { display:flex; gap:12px; align-items:center; padding:11px 10px; text-align:left; border-radius:12px; width:100% }
+.tab:hover {background:#f6f5ff}
+.tab[aria-pressed=true] { background:var(--pale);color:var(--brand) }
+.tab .monogram { background:#f1f3f8; padding:11px 0; min-width:46px; text-align:center; font-size:17px; font-weight:700; border-radius:10px }
+.tab[aria-pressed=true] .monogram {background:var(--brand);color:white}
+.tab .description { font-weight:600;font-size:15px;overflow-wrap:anywhere }
+.tab svg { margin-left:auto; width:16px }
+h1 { margin:0; font-size:32px; line-height:1.18; letter-spacing:-1px }
+#subtitle { color:var(--quiet); font-size:16px; margin:9px 0 0 }
+.toolbar { margin:22px 0 8px; border-bottom:1px solid var(--border); gap:22px }
+.filter { display:flex; align-items:center; gap:7px; position:relative; padding:11px 0 14px; color:var(--quiet); font-weight:550; white-space:nowrap; font-size:15px }
+.filter span { font-size:12px; border-radius:6px; background:#e9ecf4; padding:3px 6px }
+.filter[aria-pressed=true] { color:var(--brand) }
+.filter[aria-pressed=true] span { background:var(--pale) }
+.filter[aria-pressed=true]:after { content:""; position:absolute; height:3px; background:var(--brand); width:100%; bottom:-1px;border-radius:2px }
+.event { display:grid; grid-template-columns:59px 1fr; gap:14px; padding-top:16px }
+.when { text-align:center; padding-top:12px; display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--quiet); text-transform:uppercase }
+.when b { font-size:26px; font-weight:650; color:var(--ink); line-height:1 }
+.when.today,.today b {color:var(--brand)}
+.card { min-width:0; overflow-wrap:anywhere; border:1px solid var(--border); border-radius:16px; padding:18px 21px; background:white; box-shadow:0 3px 5px #13235603 }
+.card .row { flex-wrap:wrap; justify-content:space-between; gap:7px }
+.hour,.author,.status { display:inline-flex; gap:6px; align-items:center; font-size:14px; color:var(--quiet) }
+.hour { font-weight:600 }
+.card svg {width:16px;height:16px}
+.status { border-radius:7px; color:#56637b; font-size:13px; font-weight:600; padding:6px 9px; background:#eff1f6 }
+.visible { color:#12674d; background:#e2f6ec }
+.private { color:#5f46a8; background:#f1ecff }
+h2 { font-size:19px; letter-spacing:-.35px; margin:11px 0 6px; line-height:1.25 }
+.card p { font-size:15.5px;line-height:1.45; color:#48556f; margin:4px 0 14px;white-space:pre-line }
+.empty { padding:40px 10px; color:var(--quiet);text-align:center }
+[hidden]{display:none}
+@media(max-width:800px){
+ .wrap {padding-inline:18px} .bar {padding-block:14px;flex-wrap:wrap} .school{width:100%;order:3} select{flex:1}
+ .banner {margin:19px 0} .layout {display:block} nav {padding:0;border:0;background:transparent;margin-bottom:22px}
+ nav .eyebrow {margin:0 0 8px} #classes{flex-direction:row;overflow-x:auto;padding-block:2px;gap:8px}
+ .tab {background:white;padding:2px;border:1px solid var(--border);width:auto}
+ .tab[aria-pressed=true]{border-color:var(--brand);background:var(--brand)}
+ .tab .monogram {background:transparent; min-width:54px;padding:9px 0}
+ .tab .description,.tab svg{display:none} h1{font-size:26px} .toolbar{margin:12px 0 4px;gap:17px}
+ .event {grid-template-columns:37px minmax(0,1fr);gap:10px;padding-top:13px} .when b{font-size:22px}
+ .card{padding:14px} h2{font-size:18px}.status{font-size:12px} .filter {font-size:14px}
+}
+</style>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14M6 9h2m8 0h2"/></symbol>
+  <symbol id="school" viewBox="0 0 24 24"><path d="M2 9l10-6 10 6zM5 12v6m5-6v6m4-6v6m5-6v6M3 21h18"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+  <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+</svg>
+<header><div class="wrap bar">
+ <div class="row"><div class="symbol"><svg><use href="#book"/></svg></div><strong>Argo</strong></div>
+ <label class="school row"><svg><use href="#school"/></svg><select id="schools" aria-label="Scuola"></select><svg><use href="#down"/></svg></label>
+ <div class="sample" id="mode">Sola lettura</div>
+</div></header>
+<main lang="it" class="wrap">
+ <div class="row banner"><svg><use href="#date"/></svg><span id="day"></span><span class="separator"></span> Solo lettura <button id="jump" hidden style="color:#5143bd;font-weight:600">Vai ai prossimi eventi</button></div>
+ <div class="layout">
+  <nav aria-label="Classi"><div class="eyebrow">Le mie classi</div><div id="classes"></div></nav>
+  <section><h1 id="title">Agenda</h1><p id="subtitle"></p>
+  <div class="toolbar row" id="filters"></div><div id="events" aria-live="polite"></div></section>
+ </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const schools = $('schools');
+let seq = 0, filter = 0, items = [], classes = [], selected, activeDay;
+$('jump').onclick=()=>{
+  filter=0; render();
+  const next=items.findIndex(e=>e.start.slice(0,10)>=activeDay);
+  if(next>=0) $('events').children[next]?.scrollIntoView({block:'start'});
+};
+const date = (d, options) => new Date(d.slice(0,10)+'T12:00:00').toLocaleDateString('it-IT',options);
+const el = (tag, cls, text) => {
+  const x = document.createElement(tag); x.className = cls;
+  if (text !== undefined) x.textContent = text;
+  return x;
+};
+function icon(id) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns,'svg'), use = document.createElementNS(ns,'use');
+  use.setAttribute('href','#'+id); svg.setAttribute('aria-hidden','true'); svg.append(use); return svg;
+}
+function render() {
+  const groups = [items,items.filter(x=>x.families===true),items.filter(x=>x.families===false)];
+  $('filters').replaceChildren(...['Tutti','Visibili','Non visibili'].map((name,i)=>{
+    const b = el('button','filter',name); b.append(el('span','',groups[i].length));
+    b.setAttribute('aria-pressed',String(i===filter)); b.onclick = ()=>{filter=i;render();}; return b;
+  }));
+  $('events').replaceChildren();
+  if (!groups[filter].length) $('events').append(el('div','empty',filter ? 'Nessun evento con questa visibilità.' : 'Nessun evento nel periodo consultato.'));
+  for (const e of groups[filter]) {
+    const row = el('article','event'), day = el('div','when'), card = el('div','card');
+    day.append(el('span','',date(e.start,{weekday:'short'})),el('b','',e.start.slice(8,10)),el('span','',date(e.start,{month:'short'})));
+    const meta = el('div','row'),hour = el('div','hour'); hour.append(icon('time'),e.start.slice(11,16));
+    const badge = el('span','status');
+    if(e.families===true) {badge.classList.add('visible'); badge.append(icon('eye'),'Visibile alle famiglie');}
+    else if(e.families===false) {badge.classList.add('private');badge.append(icon('lock'),'Non visibile alle famiglie');}
+    else badge.textContent='Visibilità non indicata';
+    const author = el('div','author'); author.append(icon('person'),e.author || 'Autore non indicato');
+    meta.append(hour,badge);card.append(meta,el('h2','',e.title),el('p','',e.description),author);row.append(day,card);$('events').append(row);
+  }
+}
+function reset() {
+  $('jump').hidden=true; items=[];filter=0;$('events').replaceChildren(el('div','empty','Caricamento…'));$('filters').replaceChildren();
+}
+function failure(ticket) {
+  if(ticket===seq) $('events').replaceChildren(el('div','empty','Lettura non riuscita. Riprova scegliendo la scuola.'));
+}
+async function choose(c) {
+  const ticket=++seq; reset(); selected=c;
+  for(const tab of $('classes').children) tab.setAttribute('aria-pressed',String(tab.dataset.key===c.id));
+  $('title').textContent='Agenda della '+c.name; $('subtitle').textContent=c.subject;
+  try {
+    const result = await Wollie.read('events',{connection:schools.value,class_id:selected.id});
+    if (ticket!==seq) return;
+    if(result.classroom.id!==c.id) throw Error();
+    items=result.events;render();
+    $('jump').hidden=items.findIndex(e=>e.start.slice(0,10)>=activeDay)<=0;
+  } catch { failure(ticket); }
+}
+async function load() {
+  const ticket=++seq; reset(); $('classes').replaceChildren();
+  $('title').textContent='Agenda';$('subtitle').textContent='';$('day').textContent='';
+  try {
+    const res=await Wollie.read('classes',{connection:schools.value});
+    if(ticket!==seq)return;
+    activeDay=res.date;
+    $('day').textContent=date(res.date,{dateStyle:'long'});
+    classes=res.classes;
+    for(const c of classes){
+      const tab=el('button','tab');tab.dataset.key=c.id;tab.setAttribute('aria-label',c.name+' '+c.subject);
+      tab.append(el('span','monogram',c.name),el('span','description',c.subject),icon('chev'));
+      tab.onclick=()=>choose(c);$('classes').append(tab);
+    }
+    if(classes.length)await choose(classes[0]);else $('events').replaceChildren(el('div','empty','Nessuna classe.'));
+  } catch { failure(ticket); }
+}
+$('mode').textContent=Wollie.mode==='sample'?'Dati di esempio':'Agenda scolastica';
+for(const {id,name} of Wollie.connections) schools.add(new Option(name,id));
+schools.onchange=load;load();
+</script>

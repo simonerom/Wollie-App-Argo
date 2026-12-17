@@ -1,0 +1,325 @@
+{
+  "allow": {
+    "profile": {
+      "method": "POST",
+      "url": "https://didattica.portaleargo.it/wsxrest/api/rest/login"
+    },
+    "classes": {
+      "method": "POST",
+      "url": "https://didattica.portaleargo.it/wsxrest/api/rest/dashboard/loaddati"
+    },
+    "calendar": {
+      "method": "POST",
+      "url": "https://didattica.portaleargo.it/wsxrest/api/rest/calendario/eventi"
+    }
+  },
+  "connections": {
+    "nord": {
+      "name": "Liceo delle Magnolie",
+      "context": {
+        "schoolCode": "LAB01",
+        "schoolYear": 2026,
+        "date": "2026-12-15"
+      },
+      "replies": [
+        {
+          "request": {
+            "method": "POST",
+            "url": "https://didattica.portaleargo.it/wsxrest/api/rest/login"
+          },
+          "body": {},
+          "response": {
+            "success": true,
+            "codcli": "LAB01",
+            "annoScolastico": 2026
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "url": "https://didattica.portaleargo.it/wsxrest/api/rest/dashboard/loaddati"
+          },
+          "body": {
+            "data": "2026-12-15"
+          },
+          "response": {
+            "success": true,
+            "data": {
+              "classi": [
+                {
+                  "pk": "cl1C",
+                  "desDenominazione": "1",
+                  "desSezione": "C",
+                  "specializzazione": "Informatica"
+                },
+                {
+                  "pk": "cl2A",
+                  "desDenominazione": "2",
+                  "desSezione": "A",
+                  "specializzazione": "Informatica"
+                },
+                {
+                  "pk": "cl3B",
+                  "desDenominazione": "3",
+                  "desSezione": "B",
+                  "specializzazione": "Sistemi e reti"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "url": "https://didattica.portaleargo.it/wsxrest/api/rest/calendario/eventi"
+          },
+          "body": {
+            "data": "2026-12-15",
+            "classiMaterie": [
+              {
+                "pk": "cl1C",
+                "pkMateria": null
+              }
+            ],
+            "mostraTutti": true
+          },
+          "response": {
+            "success": true,
+            "data": [
+              {
+                "id": "cl1Cevt0",
+                "startDate": "2026-12-15T09:00:00",
+                "title": "Laboratorio sulle reti",
+                "description": "Costruire una piccola rete e riconoscere i dispositivi collegati.",
+                "docente": "Docente di prova",
+                "flgVisibileFamiglia": "S"
+              },
+              {
+                "id": "cl1Cevt1",
+                "startDate": "2026-12-17T10:00:00",
+                "title": "Verifica di informatica",
+                "description": "Conversioni tra numeri binari e decimali.",
+                "docente": "Docente di prova",
+                "flgVisibileFamiglia": "N"
+              },
+              {
+                "id": "cl1Cevt2",
+                "startDate": "2026-12-18T11:00:00",
+                "title": "Incontro con il tutor",
+                "description": "Pianificare le attività del prossimo trimestre.",
+                "docente": "Docente tutor",
+                "flgVisibileFamiglia": null
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "url": "https://didattica.portaleargo.it/wsxrest/api/rest/calendario/eventi"
+          },
+          "body": {
+            "data": "2026-12-15",
+            "classiMaterie": [
+              {
+                "pk": "cl2A",
+                "pkMateria": null
+              }
+            ],
+            "mostraTutti": true
+          },
+          "response": {
+            "success": true,
+            "data": [
+              {
+                "id": "cl2Aevt0",
+                "startDate": "2026-12-16T08:30:00",
+                "title": "Verifica sui fogli di calcolo",
+                "description": "Somma e riferimenti relativi.",
+                "docente": "Docente di prova",
+                "flgVisibileFamiglia": "S"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "url": "https://didattica.portaleargo.it/wsxrest/api/rest/calendario/eventi"
+          },
+          "body": {
+            "data": "2026-12-15",
+            "classiMaterie": [
+              {
+                "pk": "cl3B",
+                "pkMateria": null
+              }
+            ],
+            "mostraTutti": true
+          },
+          "response": {
+            "success": true,
+            "data": []
+          }
+        }
+      ]
+    },
+    "sud": {
+      "name": "Istituto del Lago",
+      "context": {
+        "schoolCode": "LAB02",
+        "schoolYear": 2026,
+        "date": "2026-12-15"
+      },
+      "replies": [
+        {
+          "request": {
+            "method": "POST",
+            "url": "https://didattica.portaleargo.it/wsxrest/api/rest/login"
+          },
+          "body": {},
+          "response": {
+            "success": true,
+            "codcli": "LAB02",
+            "annoScolastico": 2026
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "url": "https://didattica.portaleargo.it/wsxrest/api/rest/dashboard/loaddati"
+          },
+          "body": {
+            "data": "2026-12-15"
+          },
+          "response": {
+            "success": true,
+            "data": {
+              "classi": [
+                {
+                  "pk": "cl1C",
+                  "desDenominazione": "1",
+                  "desSezione": "C",
+                  "specializzazione": "Matematica"
+                },
+                {
+                  "pk": "cl2D",
+                  "desDenominazione": "2",
+                  "desSezione": "D",
+                  "specializzazione": "Scienze"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "url": "https://didattica.portaleargo.it/wsxrest/api/rest/calendario/eventi"
+          },
+          "body": {
+            "data": "2026-12-15",
+            "classiMaterie": [
+              {
+                "pk": "cl1C",
+                "pkMateria": null
+              }
+            ],
+            "mostraTutti": true
+          },
+          "response": {
+            "success": true,
+            "data": [
+              {
+                "id": "cl1Cevt0",
+                "startDate": "2026-12-16T10:00:00",
+                "title": "Geometria in laboratorio",
+                "description": "Verifica sulle aree dei poligoni.",
+                "docente": "Docente di prova",
+                "flgVisibileFamiglia": "S"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "method": "POST",
+            "url": "https://didattica.portaleargo.it/wsxrest/api/rest/calendario/eventi"
+          },
+          "body": {
+            "data": "2026-12-15",
+            "classiMaterie": [
+              {
+                "pk": "cl2D",
+                "pkMateria": null
+              }
+            ],
+            "mostraTutti": true
+          },
+          "response": {
+            "success": true,
+            "data": [
+              {
+                "id": "cl2Devt0",
+                "startDate": "2026-12-18T09:30:00",
+                "title": "Osservazione delle cellule",
+                "description": "Portare il quaderno di laboratorio.",
+                "docente": "Docente di prova",
+                "flgVisibileFamiglia": "N"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "tool": "classes",
+      "args": {
+        "connection": "nord"
+      }
+    },
+    {
+      "tool": "events",
+      "args": {
+        "connection": "nord",
+        "class_id": "cl1C"
+      }
+    },
+    {
+      "tool": "events",
+      "args": {
+        "connection": "nord",
+        "class_id": "cl2A"
+      }
+    },
+    {
+      "tool": "events",
+      "args": {
+        "connection": "nord",
+        "class_id": "cl3B"
+      }
+    },
+    {
+      "tool": "classes",
+      "args": {
+        "connection": "sud"
+      }
+    },
+    {
+      "tool": "events",
+      "args": {
+        "connection": "sud",
+        "class_id": "cl1C"
+      }
+    },
+    {
+      "tool": "events",
+      "args": {
+        "connection": "sud",
+        "class_id": "cl2D"
+      }
+    }
+  ]
+}

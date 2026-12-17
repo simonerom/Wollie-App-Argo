@@ -5,3 +5,6 @@ preview.html
 *.wollie-lab
 *.pem
 .env*
+dist/
+node_modules/
+*.wollie

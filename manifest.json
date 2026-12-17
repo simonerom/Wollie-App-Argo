@@ -1,31 +1,79 @@
 {
-  "contract": "mini/read-v1",
+  "contract": "mini/service-v1",
   "id": "argo",
   "name": "Argo",
-  "version": "0.2.0",
+  "version": "0.3.0",
+  "service": "argo",
   "reads": {
-    "profile": {
-      "method": "POST",
-      "url": "https://didattica.portaleargo.it/wsxrest/api/rest/login"
-    },
     "classes": {
-      "method": "POST",
-      "url": "https://didattica.portaleargo.it/wsxrest/api/rest/dashboard/loaddati"
+      "operation": "classes"
     },
-    "calendar": {
-      "method": "POST",
-      "url": "https://didattica.portaleargo.it/wsxrest/api/rest/calendario/eventi"
-    }
-  },
-  "tools": {
-    "classes": {
-      "description": "List the teacher's classes in the selected school on the selected date.",
-      "inputs": []
+    "timetable": {
+      "operation": "timetable"
     },
     "events": {
-      "description": "Read class calendar events, author and family visibility in the selected school.",
+      "operation": "events"
+    },
+    "journal": {
+      "operation": "journal"
+    },
+    "lessons": {
+      "operation": "lessons"
+    },
+    "students": {
+      "operation": "students"
+    },
+    "attendance": {
+      "operation": "attendance"
+    },
+    "entry_reasons": {
+      "operation": "entry_reasons"
+    },
+    "class_teachers": {
+      "operation": "class_teachers"
+    },
+    "assessments": {
+      "operation": "assessments"
+    },
+    "assessment_grades": {
+      "operation": "assessment_grades"
+    },
+    "receptions": {
+      "operation": "receptions"
+    },
+    "noticeboard": {
+      "operation": "noticeboard"
+    },
+    "notice_detail": {
+      "operation": "notice_detail"
+    },
+    "school_schedule": {
+      "operation": "school_schedule"
+    }
+  },
+  "writes": [
+    "create_event",
+    "update_event",
+    "delete_event",
+    "lesson_topic",
+    "lesson_homework",
+    "create_entry",
+    "record_grades",
+    "create_reception",
+    "set_school_schedule"
+  ],
+  "tools": {
+    "classes": {
+      "description": "List the teacher’s classes for one school and day.",
       "inputs": [
-        "class_id"
+        "date"
+      ]
+    },
+    "events": {
+      "description": "Read the class agenda, authors and family visibility.",
+      "inputs": [
+        "class_id",
+        "date"
       ]
     }
   }

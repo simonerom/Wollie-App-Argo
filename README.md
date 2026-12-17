@@ -1,36 +1,62 @@
-# Argo · read-only school agenda for Wollie
+# Argo for Wollie
 
-[![Install in Wollie](https://simonerom.github.io/Wollie-releases/install/badge.svg)](https://simonerom.github.io/Wollie-releases/install/#simonerom/Wollie-App-Argo/0.2.0)
+Argo 0.3.0 is a standalone teacher workspace with an Italian interface. It uses the public **mini/service-v1** contract and requires a compatible Wollie client, a server with the Argo service enabled over HTTPS and at least one linked school. This project has no affiliation with Argo Software.
 
-## Install
+## Version and installation
 
-This preview requires a compatible Apple client, a Wollie server with mini/read-v1 over HTTPS and at least one school already linked on that server. In Apps, review the publisher, select the schools to share and confirm. Only the selected schools can be read. You can revoke access at any time.
+[**Install Argo 0.3.0 in Wollie**](https://simonerom.github.io/Wollie-releases/install/#simonerom/Wollie-App-Argo/0.3.0) · [Download the signed package](https://github.com/simonerom/Wollie-App-Argo/releases/download/v0.3.0/app.wollie) · [SDK 0.5.0](https://github.com/simonerom/Wollie-SDK/tree/v0.5.0)
 
-When installing manually, use `simonerom/Wollie-App-Argo` and version `0.2.0`. Verify the downloaded app.wollie asset with `python -m wollie_sdk.mini_cli verify app.wollie`. The client and host must both support this preview. A link alone never grants access.
+Use Wollie build 197 or later and a compatible HTTPS server offering `mini/service-v1` with Argo enabled. Managed Cloud currently allows consultation only. For the manual path choose **Apps → Discover → Install from GitHub**, enter `simonerom/Wollie-App-Argo` and select `0.3.0`. Check the green verification badge and permissions, then select the schools this installation may use.
 
-A school agenda built against Wollie's mini/read-v1 development SDK. It has no affiliation with Argo Software. No private Wollie source or account is required to develop or test it. The workflow/v1-only client cannot load this preview contract.
+For an in-place upgrade of the [0.2.0 read-only agenda](https://github.com/simonerom/Wollie-App-Argo/releases/tag/v0.2.0), use the same repository and teacher profile. Resolve outstanding requests before updating or disabling the app. A local package import has a separate installation identity.
 
-## Try it locally
+Schools belong to the authenticated teacher on the selected server. Updating this app leaves the original connections, archived data and built-in workspace in place. Select the same schools during review. A new authorization may be needed if the school revoked the session or the account changed. Credentials, school connection keys and final approval controls remain in Wollie. A Cloud profile has its own connections. A host without write permission offers consultation only.
 
-Use Python 3.11+, Docker and the [preview SDK](https://github.com/simonerom/Wollie-SDK/blob/v0.3.0/MINI_LAB.md).
+## Everyday use
+
+Select the school, class and date in the top panel. Scroll the section bar horizontally on a phone. An unambiguous current or upcoming lesson can open attendance automatically when all authorized timetables and local bell times are available. For other cases, verify the class and date manually. The offline preview starts on the journal for a fixed sample day.
+
+| Section | Consult | Request for approval |
+| --- | --- | --- |
+| Registro | Signed and planned hours, class and private topics, homework | Add or replace topics and homework for a signed lesson. Private text has its own destination. |
+| Appello, Alunni, Docenti | Hourly attendance, enrollment and staff assignments | Use the signed period in Registro for a new entry or late arrival. |
+| Agenda | Events filtered by author and family visibility | Create a class reminder, modify or move your own reminder, or request its deletion. |
+| Voti | Written and practical assessments and their marks | Select a signed period in Registro to propose one written, practical or oral batch. Include one name and mark per line, separated by a vertical bar. |
+| Storico | Search a date range in one class or across the school | Consultation only. |
+| Ricevimento | Slots, periodicity and bookings | Propose a single session or weekly availability. |
+| Orario | Teaching timetable and bell times | Propose local bell times and closed dates in Wollie. |
+| Bacheca | Messages, deadlines and attachment names | Consultation only. Open attachments in the trusted workspace. |
+
+**Every change requires a separate review in Wollie.** The app can only prepare a proposal. A pending receipt does not indicate a successful change. Open the trusted review, verify the school, date, recipient scope and exact fields, and confirm or cancel there. For a grade batch one confirmation covers the reviewed list. If the result is unclear, check the operation in Wollie and didUP before trying again. The mini app never retries a write. It cannot change signatures, daily absences, exits or existing marks.
+
+Use the built-in **Argo completa** workspace for account authorization, attachment downloads, recovery exports and the existing native views. The host retains its own chat tools and recovery process. A saved copy appears with its capture time. Refresh the live source before preparing changes.
+
+## Develop without the Wollie host repository
+
+Install Python 3.11+ and use a local checkout of [Wollie SDK](https://github.com/simonerom/Wollie-SDK) with the service contract. The SDK [service guide](https://github.com/simonerom/Wollie-SDK/blob/main/SERVICES.md) explains operation arguments and the preview bridge.
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install https://github.com/simonerom/Wollie-SDK/archive/refs/tags/v0.3.0.zip
-docker pull node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+python -m pip install ../Wollie-SDK
 python -m unittest -v test_argo
-python -m wollie_sdk.mini_cli preview . --out preview.html
+mkdir -p dist
+python -m wollie_sdk.mini_cli check .
+python -m wollie_sdk.mini_cli pack . --out dist/app.wollie
+python -m wollie_sdk.mini_cli preview . --out dist/preview.html
 ```
 
-Open preview.html. Switch between two fictional schools, select 1C at each, filter events by family visibility and try the empty class 3B. The interface uses Italian labels. An unknown visibility is excluded from both the visible and hidden filters. UTC times are rendered for Europe/Rome. Local timestamps without an offset are treated as school time.
+Open `dist/preview.html`. The two fictional schools have identical class IDs and distinct content. Liceo Nord supports pending proposals. Liceo Sud is read-only. Try the signed civic education lesson alongside the unsigned scheduled period, class 3B for a saved copy, and the calendar for three visibility states. The fixture date is 17 December 2026. Other dates and periods without an exact sample return unavailable. No provider traffic or account is required.
 
-## Files and permissions
+The ready-to-pack `index.html` is generated from readable files in `src/`. To rebuild after editing, install Node 22 and run the following. Chrome is only needed for the browser checks. Set `CHROME` to an installed executable.
 
-- manifest.json declares two tools and three exact read routes. The host chooses the reference date and authorized school.
-- backend.js relies on a compatible host to check the school, year and class on each calendar request. In offline fixtures it checks these directly. It maps the provider response into a small calendar. It does not expose provider event keys to the UI.
-- index.html owns the UI, including school and class selectors. It only uses the public Wollie bridge.
-- connector.json is a proposed operator policy. It stays outside the app package. A host must review and independently pin it before connecting an account. It specifies read parameters, session handling, teacher role, response fields and a class membership constraint.
-- fixtures.json contains only fictional examples. The SDK cannot use these to access a school. Do not add tokens, records or account identifiers.
+```sh
+npm install --no-save --no-package-lock esbuild@0.28.2 playwright-core
+node build.cjs
+python -m wollie_sdk.mini_cli preview . --out dist/current.html
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node test_ui.cjs dist/current.html
+```
 
-The pilot supports the provider's calendar window for the selected date. It does not load student rosters, marks or attendance, edit records or schedule notifications. A host that offers existing OAuth connections remains responsible for authorization, expiry, refresh and account isolation. Changing a connector requires a separate review even when the app is signed.
+The tests exercise the SDK preview with fictional data, including all nine types of proposed change. They cannot establish that a specific school's register accepts a proposal. Never add credentials, live identifiers, real marks or school records to fixtures.
+
+The `legacy/` directory contains the previous 0.2.0 implementation and its original connector policy for reference. It is excluded from the three-file package.

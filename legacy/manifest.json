@@ -1,0 +1,32 @@
+{
+  "contract": "mini/read-v1",
+  "id": "argo",
+  "name": "Argo",
+  "version": "0.2.0",
+  "reads": {
+    "profile": {
+      "method": "POST",
+      "url": "https://didattica.portaleargo.it/wsxrest/api/rest/login"
+    },
+    "classes": {
+      "method": "POST",
+      "url": "https://didattica.portaleargo.it/wsxrest/api/rest/dashboard/loaddati"
+    },
+    "calendar": {
+      "method": "POST",
+      "url": "https://didattica.portaleargo.it/wsxrest/api/rest/calendario/eventi"
+    }
+  },
+  "tools": {
+    "classes": {
+      "description": "List the teacher's classes in the selected school on the selected date.",
+      "inputs": []
+    },
+    "events": {
+      "description": "Read class calendar events, author and family visibility in the selected school.",
+      "inputs": [
+        "class_id"
+      ]
+    }
+  }
+}

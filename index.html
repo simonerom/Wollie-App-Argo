@@ -1,173 +1,29 @@
-<style>
-* { box-sizing:border-box }
-:root { --ink:#19233b; --quiet:#606e89; --border:#dfe4ee; --brand:#5343cb; --pale:#eeebff;
-  font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink); background:#f6f7fb }
-body { margin:0 }
-header { background:white; border-bottom:1px solid var(--border) }
-.wrap { width:min(1090px,100%); margin:auto; padding:0 32px }
-.bar,.row { display:flex; align-items:center; gap:12px }
-.bar { padding-block:19px; justify-content:space-between }
-.symbol { display:grid; place-items:center; width:40px;height:40px;border-radius:12px; background:var(--brand);color:white }
-svg { flex-shrink:0; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
-.symbol svg { width:26px;height:26px }
-strong { font-size:23px; letter-spacing:-.7px }
-.sample { padding:7px 10px; background:#fff3dc; color:#845013; border-radius:7px; font-size:13px; font-weight:600 }
-button,select { color:inherit; font:inherit; cursor:pointer; border:none; background:none }
-button:focus-visible,select:focus-visible { outline:3px solid #9487ff; outline-offset:3px }
-.school { min-width:0; position:relative; gap:10px; color:var(--brand); border:1px solid var(--border); border-radius:11px; padding:0 14px; background:white }
-select { line-height:1.4; padding:11px 0; color:var(--ink); font-weight:600; padding-right:22px; appearance:none; min-width:0; max-width:100%; text-overflow:ellipsis }
-.school svg:last-child { position:absolute; right:12px; pointer-events:none; width:16px }
-.banner { font-size:14px; color:var(--quiet); margin:28px 0 24px; gap:9px; flex-wrap:wrap }
-.banner svg { width:17px }
-.separator { width:4px; height:4px; background:#b3bbcf;border-radius:50% }
-.layout { display:grid; grid-template-columns:258px minmax(0,1fr); gap:34px; padding-bottom:40px; align-items:start }
-nav { background:white; border:1px solid var(--border); padding:18px 10px 12px; border-radius:18px }
-.eyebrow { font-weight:680; font-size:12px; line-height:1.6; letter-spacing:1.25px; color:var(--quiet); text-transform:uppercase }
-nav .eyebrow { margin:0 10px 14px }
-#classes { display:flex; flex-direction:column; gap:6px }
-.tab { display:flex; gap:12px; align-items:center; padding:11px 10px; text-align:left; border-radius:12px; width:100% }
-.tab:hover {background:#f6f5ff}
-.tab[aria-pressed=true] { background:var(--pale);color:var(--brand) }
-.tab .monogram { background:#f1f3f8; padding:11px 0; min-width:46px; text-align:center; font-size:17px; font-weight:700; border-radius:10px }
-.tab[aria-pressed=true] .monogram {background:var(--brand);color:white}
-.tab .description { font-weight:600;font-size:15px;overflow-wrap:anywhere }
-.tab svg { margin-left:auto; width:16px }
-h1 { margin:0; font-size:32px; line-height:1.18; letter-spacing:-1px }
-#subtitle { color:var(--quiet); font-size:16px; margin:9px 0 0 }
-.toolbar { margin:22px 0 8px; border-bottom:1px solid var(--border); gap:22px }
-.filter { display:flex; align-items:center; gap:7px; position:relative; padding:11px 0 14px; color:var(--quiet); font-weight:550; white-space:nowrap; font-size:15px }
-.filter span { font-size:12px; border-radius:6px; background:#e9ecf4; padding:3px 6px }
-.filter[aria-pressed=true] { color:var(--brand) }
-.filter[aria-pressed=true] span { background:var(--pale) }
-.filter[aria-pressed=true]:after { content:""; position:absolute; height:3px; background:var(--brand); width:100%; bottom:-1px;border-radius:2px }
-.event { display:grid; grid-template-columns:59px 1fr; gap:14px; padding-top:16px }
-.when { text-align:center; padding-top:12px; display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--quiet); text-transform:uppercase }
-.when b { font-size:26px; font-weight:650; color:var(--ink); line-height:1 }
-.when.today,.today b {color:var(--brand)}
-.card { min-width:0; overflow-wrap:anywhere; border:1px solid var(--border); border-radius:16px; padding:18px 21px; background:white; box-shadow:0 3px 5px #13235603 }
-.card .row { flex-wrap:wrap; justify-content:space-between; gap:7px }
-.hour,.author,.status { display:inline-flex; gap:6px; align-items:center; font-size:14px; color:var(--quiet) }
-.hour { font-weight:600 }
-.card svg {width:16px;height:16px}
-.status { border-radius:7px; color:#56637b; font-size:13px; font-weight:600; padding:6px 9px; background:#eff1f6 }
-.visible { color:#12674d; background:#e2f6ec }
-.private { color:#5f46a8; background:#f1ecff }
-h2 { font-size:19px; letter-spacing:-.35px; margin:11px 0 6px; line-height:1.25 }
-.card p { font-size:15.5px;line-height:1.45; color:#48556f; margin:4px 0 14px;white-space:pre-line }
-.empty { padding:40px 10px; color:var(--quiet);text-align:center }
-[hidden]{display:none}
-@media(max-width:800px){
- .wrap {padding-inline:18px} .bar {padding-block:14px;flex-wrap:wrap} .school{width:100%;order:3} select{flex:1}
- .banner {margin:19px 0} .layout {display:block} nav {padding:0;border:0;background:transparent;margin-bottom:22px}
- nav .eyebrow {margin:0 0 8px} #classes{flex-direction:row;overflow-x:auto;padding-block:2px;gap:8px}
- .tab {background:white;padding:2px;border:1px solid var(--border);width:auto}
- .tab[aria-pressed=true]{border-color:var(--brand);background:var(--brand)}
- .tab .monogram {background:transparent; min-width:54px;padding:9px 0}
- .tab .description,.tab svg{display:none} h1{font-size:26px} .toolbar{margin:12px 0 4px;gap:17px}
- .event {grid-template-columns:37px minmax(0,1fr);gap:10px;padding-top:13px} .when b{font-size:22px}
- .card{padding:14px} h2{font-size:18px}.status{font-size:12px} .filter {font-size:14px}
-}
-</style>
-<svg style="display:none" aria-hidden="true">
-  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14M6 9h2m8 0h2"/></symbol>
-  <symbol id="school" viewBox="0 0 24 24"><path d="M2 9l10-6 10 6zM5 12v6m5-6v6m4-6v6m5-6v6M3 21h18"/></symbol>
-  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
-  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-  <symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
-  <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
-  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
-</svg>
-<header><div class="wrap bar">
- <div class="row"><div class="symbol"><svg><use href="#book"/></svg></div><strong>Argo</strong></div>
- <label class="school row"><svg><use href="#school"/></svg><select id="schools" aria-label="Scuola"></select><svg><use href="#down"/></svg></label>
- <div class="sample" id="mode">Sola lettura</div>
-</div></header>
-<main lang="it" class="wrap">
- <div class="row banner"><svg><use href="#date"/></svg><span id="day"></span><span class="separator"></span> Solo lettura <button id="jump" hidden style="color:#5143bd;font-weight:600">Vai ai prossimi eventi</button></div>
- <div class="layout">
-  <nav aria-label="Classi"><div class="eyebrow">Le mie classi</div><div id="classes"></div></nav>
-  <section><h1 id="title">Agenda</h1><p id="subtitle"></p>
-  <div class="toolbar row" id="filters"></div><div id="events" aria-live="polite"></div></section>
- </div>
+<style>*{box-sizing:border-box}body{margin:0;color:#17233c;background:#f5f7fb;font:16px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}main{max-width:980px;margin:auto;padding:16px}header{background:#112e47;color:#fff;padding:18px;border-radius:20px;display:grid;gap:12px}.row{display:flex;align-items:center;gap:10px}.row>label,.row>h2{min-width:0;flex:1}.wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}i{border-radius:14px;display:grid;place-items:center;width:44px;height:44px;background:#a5edef;color:#124458;font:italic 700 25px Georgia}label{display:grid;gap:5px;font-weight:600;font-size:14px}.school{font-size:11px;letter-spacing:1px;color:#a5edef;gap:0}.school select{font-size:17px;font-weight:600;padding:0;min-height:32px}input,select,textarea,button{font:400 16px system-ui;color:inherit;padding:9px;border-radius:11px;background:#fff;border:1px solid #c7d1df;min-height:44px;min-width:0;width:100%;margin:0}header select,header input,header button{background:#21435f;border:0;color:#fff;color-scheme:dark}.school select{background:transparent}header input::-webkit-date-and-time-value{text-align:left}button{color:#2356a2;background:#edf3ff;border:none;font-weight:600;font-size:15px;cursor:pointer;width:auto;padding-inline:14px}button:disabled{opacity:.55}nav{display:flex;overflow:auto;gap:4px;padding-block:12px}nav button{white-space:nowrap;background:transparent;color:#54647d}nav [aria-current],.primary{background:#255bd8;color:#fff}.danger{color:#ae2929;background:#fff0eb}#status,small,#target{font-size:14px;color:#516079}#status{padding-inline:3px}h2,h3,p{margin:0}h2{font-size:22px;letter-spacing:-.4px}h3{font-size:17px}p{white-space:pre-line}#view,article,#fields{display:grid;gap:12px;min-width:0}#view,#fields{margin-top:14px}article{border:1px solid #dee4ee;background:#fff;border-radius:16px;padding:16px;gap:8px}article div:empty,small:empty,p:empty{display:none}b{background:#edf1f7;color:#4e6178;padding:5px 9px;border-radius:9px;font-size:13px;font-weight:600}.green{background:#e2f6ef;color:#11624e}.gold{background:#fff3ce;color:#7a4c02}aside{background:#fff5da;border-radius:10px;padding:9px;white-space:pre-line;font-size:15px}dialog{background:#fff;color:inherit;padding:18px;border:0;border-radius:22px;width:min(94%,560px);max-width:100%;max-height:92dvh;overscroll-behavior:contain}dialog::backdrop{background:#0d243a88}#target{margin:8px 0 0}textarea{resize:vertical;min-height:94px}footer{padding-top:12px}#feedback{margin-bottom:10px;color:#73501c}#submit{width:100%}@media(min-width:730px){header{grid-template-columns:1fr 1fr}.wrap label{flex:1}}@media(max-width:440px){main{padding:9px}header{padding:13px}.row{gap:7px}article{padding:13px}header input{padding:5px}i{display:none}}@media(prefers-color-scheme:dark){body{background:#101a28;color:#e3eefa}article,dialog,select,input,textarea{background:#1d2b40;border-color:#485c76;color-scheme:dark}small,#status,#target,nav button{color:#c4d2ec}aside{background:#4a361d}#feedback{color:#ffdc91}}nav button{flex:none}section section{display:grid;gap:12px;min-width:0}article b{width:fit-content}details>p{margin-top:7px}summary{cursor:pointer;color:#66522b;font-weight:600}details{padding:10px 12px;border-radius:12px;background:#fff5da}header{position:sticky;top:0;z-index:2;box-shadow:0 6px 12px #112e4714}#view>section>article,.row>label,input,select{max-width:100%}#view>label{max-width:320px}@media(min-width:730px){.wrap label{flex:1}article button{justify-self:start}}@media(max-width:440px){nav button{padding-inline:10px}nav{gap:2px}.wrap>label{flex:1;min-width:126px}}@media(max-height:520px){header{position:static}}@media(prefers-color-scheme:dark){details{background:#403324}summary{color:#fae3b2}}</style>
+<main lang="it">
+<header>
+  <div class="row"><i aria-hidden="true">A</i><label class="school">SCUOLA<select id="school"></select></label><button id="refresh" aria-label="Aggiorna">↻</button></div>
+  <div class="row"><label>Classe<select id="class"></select></label><label>Data<input id="date" type="date" required></label></div>
+</header>
+<nav aria-label="Registro"></nav>
+<div id="status" role="status"></div>
+<section id="view"></section>
 </main>
-<script>
-const $ = id => document.getElementById(id);
-const schools = $('schools');
-let seq = 0, filter = 0, items = [], classes = [], selected, activeDay;
-$('jump').onclick=()=>{
-  filter=0; render();
-  const next=items.findIndex(e=>e.start.slice(0,10)>=activeDay);
-  if(next>=0) $('events').children[next]?.scrollIntoView({block:'start'});
-};
-const date = (d, options) => new Date(d.slice(0,10)+'T12:00:00').toLocaleDateString('it-IT',options);
-const el = (tag, cls, text) => {
-  const x = document.createElement(tag); x.className = cls;
-  if (text !== undefined) x.textContent = text;
-  return x;
-};
-function icon(id) {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns,'svg'), use = document.createElementNS(ns,'use');
-  use.setAttribute('href','#'+id); svg.setAttribute('aria-hidden','true'); svg.append(use); return svg;
-}
-function render() {
-  const groups = [items,items.filter(x=>x.families===true),items.filter(x=>x.families===false)];
-  $('filters').replaceChildren(...['Tutti','Visibili','Non visibili'].map((name,i)=>{
-    const b = el('button','filter',name); b.append(el('span','',groups[i].length));
-    b.setAttribute('aria-pressed',String(i===filter)); b.onclick = ()=>{filter=i;render();}; return b;
-  }));
-  $('events').replaceChildren();
-  if (!groups[filter].length) $('events').append(el('div','empty',filter ? 'Nessun evento con questa visibilità.' : 'Nessun evento nel periodo consultato.'));
-  for (const e of groups[filter]) {
-    const row = el('article','event'), day = el('div','when'), card = el('div','card');
-    day.append(el('span','',date(e.start,{weekday:'short'})),el('b','',e.start.slice(8,10)),el('span','',date(e.start,{month:'short'})));
-    const meta = el('div','row'),hour = el('div','hour'); hour.append(icon('time'),e.start.slice(11,16));
-    const badge = el('span','status');
-    if(e.families===true) {badge.classList.add('visible'); badge.append(icon('eye'),'Visibile alle famiglie');}
-    else if(e.families===false) {badge.classList.add('private');badge.append(icon('lock'),'Non visibile alle famiglie');}
-    else badge.textContent='Visibilità non indicata';
-    const author = el('div','author'); author.append(icon('person'),e.author || 'Autore non indicato');
-    meta.append(hour,badge);card.append(meta,el('h2','',e.title),el('p','',e.description),author);row.append(day,card);$('events').append(row);
-  }
-}
-function reset() {
-  $('jump').hidden=true; items=[];filter=0;$('events').replaceChildren(el('div','empty','Caricamento…'));$('filters').replaceChildren();
-}
-function failure(ticket) {
-  if(ticket===seq) $('events').replaceChildren(el('div','empty','Lettura non riuscita. Riprova scegliendo la scuola.'));
-}
-async function choose(c) {
-  const ticket=++seq; reset(); selected=c;
-  for(const tab of $('classes').children) tab.setAttribute('aria-pressed',String(tab.dataset.key===c.id));
-  $('title').textContent='Agenda della '+c.name; $('subtitle').textContent=c.subject;
-  try {
-    const result = await Wollie.read('events',{connection:schools.value,class_id:selected.id});
-    if (ticket!==seq) return;
-    if(result.classroom.id!==c.id) throw Error();
-    items=result.events;render();
-    $('jump').hidden=items.findIndex(e=>e.start.slice(0,10)>=activeDay)<=0;
-  } catch { failure(ticket); }
-}
-async function load() {
-  const ticket=++seq; reset(); $('classes').replaceChildren();
-  $('title').textContent='Agenda';$('subtitle').textContent='';$('day').textContent='';
-  try {
-    const res=await Wollie.read('classes',{connection:schools.value});
-    if(ticket!==seq)return;
-    activeDay=res.date;
-    $('day').textContent=date(res.date,{dateStyle:'long'});
-    classes=res.classes;
-    for(const c of classes){
-      const tab=el('button','tab');tab.dataset.key=c.id;tab.setAttribute('aria-label',c.name+' '+c.subject);
-      tab.append(el('span','monogram',c.name),el('span','description',c.subject),icon('chev'));
-      tab.onclick=()=>choose(c);$('classes').append(tab);
-    }
-    if(classes.length)await choose(classes[0]);else $('events').replaceChildren(el('div','empty','Nessuna classe.'));
-  } catch { failure(ticket); }
-}
-$('mode').textContent=Wollie.mode==='sample'?'Dati di esempio':'Agenda scolastica';
-for(const {id,name} of Wollie.connections) schools.add(new Option(name,id));
-schools.onchange=load;load();
-</script>
+<dialog aria-labelledby="heading"><form>
+<div class="row"><h2 id="heading"></h2><button type="button" aria-label="Chiudi" id="close">✕</button></div>
+<div id="target"></div>
+<div id="fields"></div>
+<footer><p id="feedback" role="alert"></p><button class="primary" id="submit">Prepara la proposta</button></footer>
+</form></dialog>
+<script>(()=>{const _=e=>document.getElementById(e),k=_("school"),y=_("class"),b=_("date"),V=_("status"),v=_("view"),$=document.querySelector("nav"),q=document.querySelector("dialog"),oe=document.querySelector("form"),O=_("fields"),E=_("submit"),G=_("feedback"),ve="classes",se="create_entry",re="record_grades",le={journal:"Registro",attendance:"Appello",events:"Agenda",assessments:"Voti",lessons:"Storico",students:"Alunni",class_teachers:"Docenti",timetable:"Orario",receptions:"Ricevimento",noticeboard:"Bacheca"},ce=["timetable","receptions","noticeboard"];let g="journal",I=1,L=[],X=!1,Q=!1;const M=window.Wollie,S=e=>M.actions(k.value).includes(e),ie=e=>e.selectedOptions[0]?.textContent,h=(...e)=>e.filter(Boolean).join(" · "),Y=e=>(e.desDenominazione??e.numClasse??"")+String(e.desSezione??""),J=e=>[e.cognome,e.nome].filter(Boolean).join(" "),H=e=>e.desMateria||e.materia,U=e=>String(e||"").slice(0,10),w=e=>U(e).split("-").reverse().join("/"),j=e=>{if(!e)return"";if(/(Z|[+-]\d\d:\d\d)$/.test(e)){const a=new Date(e),o="Europe/Rome";return a.toLocaleDateString("sv-SE",{timeZone:o})+" "+a.toLocaleTimeString("it",{timeZone:o,hour:"2-digit",minute:"2-digit"})}return e.slice(0,16).replace("T"," ")},de=()=>M.connections.find(e=>e.id===k.value)?.date||new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"}),B=()=>({class_id:y.value,date:b.value});function m(e,a,o="",i=""){const n=document.createElement(a);return n.textContent=o??"",n.className=i,e.append(n),n}const D=e=>m(e,"div","","wrap"),F=(e,a,o)=>m(e,"b",a,o);function x(e,a,o,i){const n=m(e,"button",a,i);return n.type="button",n.onclick=o,n}function A(e,a,o){const i=m(v,"article");return a&&m(i,"small",a),m(i,"h3",e),o&&m(i,"p",o),i}function ee(e,a){e.replaceChildren(...a.map(([o,i])=>new Option(i,o)))}const ae=document.querySelector("header"),ge="Lettura non disponibile. Riprova o controlla il collegamento in Wollie.";async function T(e){if(Q)return;const a=V.textContent;Q=ae.inert=$.inert=v.inert=!0,V.textContent="Aggiorno…";try{await e(),V.textContent==="Aggiorno…"&&(V.textContent=a)}catch{V.textContent=ge}finally{Q=ae.inert=$.inert=v.inert=!1}}async function z(e,a={},o=k.value){const i=await M.query(o,e,a);if(e==="school_schedule")return i.schedule;if(!["live","saved"].includes(i.source)||!i.data)throw Error();let n=0,s=i.next_offset;for(;s!=null;){if(!Array.isArray(i.data)||s<=n||s>2e4)throw Error();const l=await M.query(o,e,{...a,offset:s});if(l.source!==i.source||!Array.isArray(l.data)||l.school?.schoolCode!==i.school?.schoolCode||l.school?.schoolYear!==i.school?.schoolYear)throw Error();i.data.push(...l.data),n=s,s=l.next_offset}return i}function ne(e){const a=e.source==="live";return V.textContent=h(a?"Da didUP":"Copia salvata",j(a?e.checkedAt:e.capturedAt),M.actions(k.value).length?"":"Sola lettura"),!a||!X&&!ce.includes(g)?(m(v,"aside","Dati da una copia salvata. Aggiorna prima di proporre modifiche."),!1):!0}function p(e,a,o="text",i=!0,n="",s=O){const l=m(s,"label",e),r=m(l,Array.isArray(o)?"select":o==="area"?"textarea":"input");return Array.isArray(o)?ee(r,o):o!=="area"&&(r.type=o),r.name=a,r.required=i,(n!==""||!Array.isArray(o))&&(r.value=n),r}const K=[["","Scegli…"],["yes","Sì"],["no","No"]],ue=()=>p("Visibile alle famiglie","visible",K),P=e=>m(O,"aside",e);function N(e,a="Controlla i campi prima di procedere."){if(!e)throw Error(a)}function R(e,a,o,i){const n=k.value,s=y.value,l=b.value;if(!S(a)||q.open)return;O.replaceChildren(),_("heading").textContent=e,_("target").textContent=h(ie(k),o.class_id&&ie(y),w(o.date)),G.textContent="Dovrai confermare in Wollie.",E.disabled=!1,O.inert=!1,E.hidden=!1;const r=i();let t=!1;q.oncancel=d=>{t&&d.preventDefault()},_("close").onclick=()=>{t||q.close()},E.type="button",E.onclick=async d=>{if(d.preventDefault(),!oe.reportValidity()||t||E.disabled||!d.isTrusted||!q.open||n!==k.value||s!==y.value||l!==b.value||!S(a))return;let u;try{const c=[...new FormData(oe)].map(([f,C])=>[f,C.trim()]);u={...o,...r(Object.fromEntries(c))}}catch(c){G.textContent=c.message;return}t=O.inert=E.disabled=!0,G.textContent="Preparo il riepilogo…";try{const c=await M.proposeService(n,a,u);if(c?.status!=="pending_confirmation"||c.saved!==!1||c.operation!==a)throw Error();E.hidden=!0,O.replaceChildren(),G.textContent="Proposta in attesa. Chiudi questa scheda e tocca «Esamina» in Wollie per controllarla e confermare."}catch{G.textContent="Proposta non verificata. Prima di riprovare, controlla le approvazioni in Wollie e il registro."}finally{t=!1,G.scrollIntoView({block:"nearest"})}},q.showModal(),q.scrollTop=0}q.onclose=()=>{E.onclick=null,O.replaceChildren()};function he(e,a){const o=h(e.numOra+"ª ora",H(e)),i=A(o,null,e.desArgomento),n=e.flgPresente==="S";F(D(i),n?"Firmata":e.flgPresente==="N"?"Non firmata":"Firma da verificare",n?"green":"");for(const t of["","2","3"]){const d=e["desCompiti"+t];d&&m(i,"p",h("Compiti "+t,w(e["datCompiti"+t]),d))}if(e.desArgomentoProf||e.desCompitiProf){const t=m(i,"details");m(t,"summary","Registro del professore · Solo tu"),e.desArgomentoProf&&m(t,"p",e.desArgomentoProf),e.desCompitiProf&&m(t,"p","Compiti · "+e.desCompitiProf)}if(!a||!n||!e.pk)return;const s={...B(),lesson_id:e.pk},l=D(i),r=()=>p("Modalità","mode",[["append","Aggiungi al testo"],["replace","Sostituisci il testo"]]);if(S("lesson_topic"))for(const t of[!1,!0]){const d=t?"Nota privata":"Attività svolta";x(l,d,()=>R(d,"lesson_topic",s,()=>(P(o),r(),p(t?"Registro del professore · Solo tu":"Registro di classe · Condiviso","text","area"),t||p("Nota privata aggiuntiva · Solo tu (facoltativa)","extra","area",!1),u=>(N(u.text),{scope:t?"teacher":"class",description:u.text,mode:u.mode,...!t&&u.extra?{private_description:u.extra}:{}}))),t?"":"primary")}return S("lesson_homework")&&x(l,"Compiti",()=>R("Compiti","lesson_homework",s,()=>{P(o);const t=p("Destinazione","slot",[["1","Classe · 1"],["2","Classe · 2"],["3","Classe · 3"],["teacher","Professore · Solo tu"]]);r();const d=p("Nuova consegna (vuoto per mantenere)","due","date",!1),u=p("Rimuovi la scadenza","clear",K.slice(1).reverse()),c=p("Compiti","text","area");return c.maxLength=500,t.onchange=()=>{if(c.value){t.value=t.dataset.previous||"1",G.textContent="Svuota il testo prima di cambiare registro.";return}t.dataset.previous=t.value,d.disabled=u.disabled=t.value==="teacher"},f=>(N(f.text&&!(f.due&&f.clear==="yes")&&(!f.due||f.due>=s.date)),{scope:f.slot==="teacher"?"teacher":"class",slot:Number(f.slot)||1,mode:f.mode,description:f.text,...f.due?{due_date:f.due}:{},...f.clear==="yes"?{clear_due_date:!0}:{}})})),S(se)&&x(l,"Ingresso",()=>be(s,o)),S(re)&&x(l,"Voti",()=>ye(s,o)),l}async function be(e,a){await T(async()=>{const o=await z("students",B()),i=await z("entry_reasons");if(o.source!=="live"||i.source!=="live")throw Error();R("Nuovo ingresso",se,e,()=>(P(a),p("Alunno","student",[["","Scegli…"],...o.data.map(n=>[n.pk,J(n)])]),p("Ora di ingresso","time","time"),p("Motivo","reason",[["","Scegli…"],...i.data.map(n=>[n.codAssenza,n.desDescrizione])]),p("Da giustificare","justification",K),n=>({student_id:n.student,time:n.time,reason_code:n.reason,needs_justification:n.justification==="yes"})))})}function ye(e,a){R("Nuovi voti",re,e,()=>{P(a);const o=p("Prova","type",[["written","Scritta"],["practical","Pratica"],["oral","Orale"]]),i=p("Descrizione · Per gli orali, commento alle famiglie","text");return i.maxLength=250,o.onchange=()=>{i.required=o.value!=="oral"},ue(),p("Fa media","average",K),p("Un voto per riga · Cognome Nome e voto separati da |","marks","area").placeholder=`Rossi Anna | 8
+Verdi Leo | 7,5`,n=>{const s=n.marks.split(`
+`).map(l=>{const r=l.split(/[|;\t]/).map(t=>t.trim());return N(r.length===2&&r.every(Boolean),"Scrivi ogni nome e voto su una riga, separati da |"),{name:r[0],grade:r[1]}});return N(s.length<=60&&(n.text||n.type==="oral")),N(new Set(s.map(l=>l.name.toLowerCase())).size===s.length,"Controlla i nomi duplicati."),{assessment_type:n.type,grades:s,visible_to_families:n.visible==="yes",counts_for_average:n.average==="yes",...n.text?{description:n.text}:{}}}})}function pe(e=!0){const a=D(O);p("Inizio","start","time",e,"",a),p("Fine","end","time",e,"",a)}function Ce(e,a){const o=D(v),i=p("Autore","mine",[["all","Tutti"],["me","Solo io"]],!0,"",o),n=p("Famiglie","visibility",[["all","Tutti"],["true","Visibili"],["false","Nascosti"],["null","Da verificare"]],!0,"",o);function s(t){const d=t?U(j(t.startDate)):b.value;R(t?"Modifica evento":"Nuovo evento",t?"update_event":"create_event",{...B(),date:d,...t?{event_id:t.id}:{}},()=>{t&&P(h(j(t.startDate),t.description||t.title)),p(t?"Nuova data":"Data","target","date",!0,d),p(t?"Nuova descrizione (facoltativa)":"Descrizione","description","area",!t);const u=ue();return t&&(u.options[0].text="Invariata",u.required=!1),pe(!1),P(t?"Lascia vuoti entrambi gli orari per mantenerli.":"Lascia vuoti entrambi gli orari per l’intera giornata."),c=>{N(!c.start&&!c.end||c.start&&c.end&&c.start<c.end);const f={...t?c.target!==d?{target_date:c.target}:{}:{date:c.target},...c.description?{description:c.description}:{},...c.visible?{visible_to_families:c.visible==="yes"}:{},...c.start?{start_time:c.start,end_time:c.end}:{}};return N(Object.keys(f).length&&(t||c.description)),f}})}a&&S("create_event")&&x(v,"+ Nuovo evento",()=>s(),"primary");const l=m(v,"section");function r(){l.replaceChildren();for(const t of e){const d=t.visible_to_families??null;if(i.value==="me"&&t.owner!==!0||n.value!=="all"&&n.value!==String(d))continue;const u=j(t.startDate),c=j(t.endDate),f=A(t.title||"Evento",h(w(u),!t.allDay&&u.slice(11)+(c?" – "+c.slice(11):""),t.docente),t.description!==t.title&&t.description);l.append(f);const C=D(f);F(C,d===!0?"Visibile alle famiglie":d===!1?"Nascosto alle famiglie":"Visibilità da verificare",d===!0?"green":d===!1?"":"gold"),!(!a||t.owner!==!0||String(t.calendarId)!=="2"||!t.id||!U(u))&&(S("update_event")&&x(C,"Modifica",()=>s(t)),S("delete_event")&&x(C,"Elimina",()=>R("Elimina evento","delete_event",{...B(),event_id:t.id,date:U(u)},()=>(P(h(u,t.title,t.description)),()=>({}))),"danger"))}l.children.length||m(l,"p","Nessun evento per questi filtri.")}e.sort((t,d)=>j(t.startDate).localeCompare(j(d.startDate))),i.onchange=n.onchange=r,r()}function _e(e,a){a&&S("create_reception")&&x(v,"+ Nuovo ricevimento",()=>R("Ricevimento","create_reception",{},()=>{P("Per tutte le classi della scuola. Email del docente nascosta."),p("Data iniziale","date","date",!0,b.value),pe(),p("Prenotazioni","type",[["slot_minutes","Minuti per colloquio"],["capacity","Numero di posti"]]),p("Minuti o posti","quantity","number").min=1,p("Luogo (facoltativo)","location","text",!1),p("Apertura · Giorni prima","opens","number").min=0,p("Chiusura · Giorni prima","closes","number").min=0,p("Ora di apertura","clock","time"),p("Ripeti ogni settimana fino al (facoltativo)","until","date",!1);const o=p("Giorni di ripetizione · 1 lunedì, 6 sabato","days","text",!1);return o.placeholder="1, 3",i=>{const n=i.days.split(",").map(Number);return N(i.start<i.end&&+i.opens>=+i.closes&&(!i.until&&!i.days||i.until>=i.date&&n.every(s=>Number.isInteger(s)&&s>=1&&s<=6))),{date:i.date,start_time:i.start,end_time:i.end,[i.type]:+i.quantity,booking_time:i.clock,opens_days_before:+i.opens,closes_days_before:+i.closes,...i.until?{until:i.until,weekdays:n}:{},...i.location?{location:i.location}:{}}}}),"primary");for(const o of e){const i=A(h(w(o.date),o.start+" – "+o.end),o.location,h(o.bookings+" prenotati su "+o.capacity,o.periodic?"Periodico":"Singolo",o.closes_on&&"Chiusura "+w(o.closes_on)));F(D(i),o.active?"Attivo":"Inattivo",o.active?"green":"")}}async function we(e){const a=await z("school_schedule"),i=(a?.bells||[]).map(s=>s.first+(s.last===s.first?"":"-"+s.last)+" "+s.start+" "+s.end),n=A("Campanelle",a?.timezone,i.join(`
+`)||"Nessuna fascia configurata.");S("set_school_schedule")&&x(n,"Modifica orari di Wollie",()=>R("Campanelle","set_school_schedule",{},()=>(P("Orari locali di Wollie. Mantieni tutte le fasce che usi."),p("Ora, inizio e fine · Una fascia per riga","hours","area",!0,i.join(`
+`)).placeholder=`1 08:30 09:20
+2 09:20 10:10`,p("Giorni senza lezione · AAAA-MM-GG","closed","area",!1,(a?.closed||[]).join(`
+`)),s=>({bells:s.hours.split(`
+`).map(l=>{const r=l.trim().match(/^(\d+)(?:-(\d+))?\s+(\d\d:\d\d)\s+(\d\d:\d\d)$/);return N(r),{first:+r[1],last:+(r[2]||r[1]),start:r[3],end:r[4]}}),timezone:a?.timezone||"Europe/Rome",closed:s.closed?s.closed.split(/\s+/):[]}))));for(const s of e){const l=h(s.descrizione,w(s.dtInizio)+" – "+w(s.dtFine)),r=s.lessons.slice().sort((t,d)=>t.numGiorno-d.numGiorno||t.numOra-d.numOra);A(l,s.provvisorio===!0||s.provvisorio==="S"?"Provvisorio":"Orario previsto",r.map(t=>h(["","Lun","Mar","Mer","Gio","Ven","Sab","Dom"][t.numGiorno],t.numOra+"ª",Y(t),H(t))).join(`
+`))}}function Se(e){const a=p("Ora di registro","period",Array.from({length:24},(o,i)=>[i+1,i+1+"ª ora"]),!0,I,v);a.onchange=()=>{I=+a.value,W()},m(v,"small","Per aggiungere un ingresso apri l’ora firmata in Registro.");for(const o of e){const i=o.assenzeGiorno,n=A(J(o),null,i?.listaAssenze?.map(r=>h(r.descrizioneEventoCompleto||r.descrizioneEvento||r.codEvento,r.oraAssenza)).join(`
+`)),s=o.hourly_attendance?.find(r=>r.period===I)?.status,l=o.attendance_available?s==="present"?"Presente nell’ora":s==="absent"?"Assente nell’ora":i?.assente===!0?"Assenza registrata":"Presenza da verificare":"Non disponibile";F(D(n),l,s==="present"?"green":"gold"),i?.listaFuoriClasse?.length&&m(n,"small",i.listaFuoriClasse.map(r=>h(r.desDescrizione,r.oraDa,r.oraA)).join(`
+`))}}function xe(e){m(v,"small","Prove scritte e pratiche entro la data scelta. Inserisci nuovi voti da una lezione firmata in Registro.");for(const a of e){const o=A(a.description||a.subject,h(w(a.date),a.subject,a.type==="written"?"Scritta":"Pratica"));x(o,"Vedi voti",()=>T(async()=>{const i=await z("assessment_grades",{...B(),subject_id:a.subject_id,assessment_id:a.pk});if(i.source!=="live")throw Error();const n=i.data.students.map(s=>h(s.surname+" "+s.name,s.grade_status==="recorded"?s.grade.code:s.grade_status==="ungraded"?"Senza voto":"Dato non restituito"));m(o,"p",n.join(`
+`)||"Nessun voto disponibile."),o.querySelector("button").remove()}))}}function ze(e){for(const a of e){const o=A(a.desMittente||"Comunicazione",h(w(a.datPubblicazione),a.desCategoria,a.datScadenza&&"Scade il "+w(a.datScadenza)),a.desMessaggio),i=D(o);a.docentiPv&&F(i,a.docentiPvConfermata===!0?"Presa visione confermata":"Presa visione da controllare"),a.docentiAd&&F(i,a.docentiAdConfermata===!0?"Adesione confermata":"Adesione da controllare"),a.numAllegati&&x(o,"Allegati · "+a.numAllegati,()=>T(async()=>{const n=await z("notice_detail",{message_id:a.pk});m(o,"small",n.source==="live"?"Da didUP":"Copia salvata"),m(o,"p",n.data.attachments.map(s=>s.desFile).join(`
+`)),m(o,"small","Per aprirli usa il registro completo in Wollie."),o.querySelector("button").remove()}))}}const me=e=>new Date(Date.parse(b.value)+864e5*e).toISOString().slice(0,10);async function Ae(){const e=D(v),a=b.value.slice(0,4)-(b.value.slice(5,7)<"09"?1:0)+"-09-01",o=p("Dal","from","date",!0,a,e),i=p("Cerca argomento","filter","search",!1,"",e),n=p("Classi","all",[["one","Classe selezionata"],["all","Tutte le mie classi"]],!0,"",e),s=m(v,"h3"),l=m(v,"section");let r=[];const t=()=>{const u=r.filter(c=>h(c.desArgomento,H(c)).toLowerCase().includes(i.value.toLowerCase()));l.replaceChildren(),s.textContent=u.length+" ore di registro · "+new Set(u.map(c=>c.datGiorno)).size+" giorni";for(const c of u)l.append(A(h(c._label,H(c)),h(w(c.datGiorno),c.numOra+"ª ora"),c.desArgomento||"Nessun argomento"))};async function d(){if(l.replaceChildren(),r=[],s.textContent="",!o.value||o.value>b.value)throw Error();const u=new Set,c=[];for(const f of L.filter(C=>n.value==="all"||C.pk===y.value)){const C=await z("lessons",{class_id:f.pk,start:o.value,end:b.value});c.push(C.source);for(const Z of C.data){const te=JSON.stringify([f.pk,Z.pk||Z]);Z.flgPresente==="N"||u.has(te)||(u.add(te),r.push({...Z,_label:Y(f)}))}}V.textContent=c.includes("saved")?"Lo storico include copie salvate.":"Da didUP",r.sort((f,C)=>C.datGiorno.localeCompare(f.datGiorno)||f.numOra-C.numOra),t()}o.onchange=n.onchange=()=>T(d),i.oninput=t,await d()}function fe(){for(const e of $.children)e.dataset.page===g?e.setAttribute("aria-current","page"):e.removeAttribute("aria-current")}function W(e=!1,a=""){return T(async()=>{v.replaceChildren();const o=!ce.includes(g);if(y.disabled=!o,e||o&&!L.length){const t=a||y.value;if(y.replaceChildren(),L=[],X=!1,o){const d=await z(ve,{date:b.value});if(X=d.source==="live",L=d.data,ee(y,L.map(u=>[u.pk,h(Y(u),u.specializzazione)])),L.some(u=>u.pk===t))y.value=t;else if(a){y.selectedIndex=-1,m(v,"aside","Scegli una classe.");return}}}if(o&&!y.value){m(v,"aside","Nessuna classe disponibile.");return}const i=D(v);if(m(i,"h2",le[g]),o&&F(i,Y(L.find(t=>t.pk===y.value))),g==="lessons")return Ae();if(g==="receptions"){const t=p("Ricevimenti fino al","end","date",!0,me(14),v);async function d(){for(;t.parentElement.nextSibling;)t.parentElement.nextSibling.remove();const u=await z("receptions",{start:b.value,end:t.value});_e(u.data,ne(u)),u.data.length||m(v,"p","Nessun ricevimento nel periodo.")}return t.onchange=()=>T(d),d()}const n=o?B():{};g==="attendance"&&(n.period=I);const s=await z(g,n),l=s.data,r=ne(s);if(g==="journal"&&l.forEach(t=>he(t,r)),g==="journal"&&r&&S("lesson_topic")&&!l.some(t=>t.flgPresente==="S")&&m(v,"small","Per proporre modifiche serve una lezione firmata in didUP."),g==="events"&&Ce(l,r),g==="attendance"&&Se(l),g==="assessments"&&xe(l),g==="students")for(const t of l)A(J(t),t.datIscrizione&&"Iscrizione · "+w(t.datIscrizione),t.datInterruzione&&"Interruzione · "+w(t.datInterruzione));if(g==="class_teachers")for(const t of l)A(J(t),null,t.classiEMaterie);g==="noticeboard"&&ze(l),g==="timetable"&&await we(l),!l.length&&g!=="events"&&m(v,"p","Nessun dato nel periodo selezionato.")})}for(const[e,a]of Object.entries(le)){const o=x($,a,()=>{g=e,fe(),o.scrollIntoView({block:"nearest",inline:"center"}),W()});o.dataset.page=e}ee(k,M.connections.map(e=>[e.id,e.name]));k.onchange=()=>{y.replaceChildren(),I=1,W(!0)};y.onchange=()=>{I=1,W()};b.onchange=()=>{b.value||(b.value=de()),I=1,W(!0)};_("refresh").onclick=()=>W(!0);async function ke(){const e=[],a=new Date,o=j(a.toISOString());for(const i of M.connections){if(i.date)return;const n=await z("school_schedule",{},i.id);if(!n||n.timezone!=="Europe/Rome"||!n.bells.length)return;const s=await z("timetable",{},i.id);if(s.source!=="live")return;for(let l=0;l<8;l++){const r=me(l);if(!n.closed.includes(r)){for(const t of s.data)if(!(r<U(t.dtInizio)||r>U(t.dtFine)))for(const d of t.lessons){if(+d.numGiorno!==(new Date(r).getUTCDay()||7))continue;const u=n.bells.find(c=>c.first===+d.numOra&&c.last===c.first);if(!u||t.provvisorio===!0||t.provvisorio==="S"||!d.pkClasse)return;r+" "+u.end<=o||e.push({school:i.id,date:r,period:+d.numOra,cls:d.pkClasse,start:r+" "+u.start<=o?o:r+" "+u.start})}}}}if(e.sort((i,n)=>i.start.localeCompare(n.start)),e[0]?.start!==e[1]?.start)return e[0]}async function De(){b.value=de();let e;await T(async()=>{e=await ke()}),e&&(k.value=e.school,b.value=e.date,I=e.period,g="attendance"),fe(),await W(!0,e?.cls),e&&y.value===e.cls&&m(_("view").firstElementChild,"small","Da orario · "+e.period+"ª ora")}De();})();</script>
