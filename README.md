@@ -1,12 +1,12 @@
 # Argo for Wollie
 
-Argo 0.3.0 is a standalone teacher workspace with an Italian interface. It uses the public **mini/service-v1** contract and requires a compatible Wollie client, a server with the Argo service enabled over HTTPS and at least one linked school. This project has no affiliation with Argo Software.
+Argo 0.3.1 is a standalone teacher workspace with an Italian interface. It uses the public **mini/service-v1** contract and requires a compatible Wollie client, a server with the Argo service enabled over HTTPS and at least one linked school. This project has no affiliation with Argo Software.
 
 ## Version and installation
 
-[**Install Argo 0.3.0 in Wollie**](https://simonerom.github.io/Wollie-releases/install/#simonerom/Wollie-App-Argo/0.3.0) · [Download the signed package](https://github.com/simonerom/Wollie-App-Argo/releases/download/v0.3.0/app.wollie) · [SDK 0.5.0](https://github.com/simonerom/Wollie-SDK/tree/v0.5.0)
+[**Install Argo 0.3.1 in Wollie**](https://simonerom.github.io/Wollie-releases/install/#simonerom/Wollie-App-Argo/0.3.1) · [Download the signed package](https://github.com/simonerom/Wollie-App-Argo/releases/download/v0.3.1/app.wollie) · [SDK 0.6.0](https://github.com/simonerom/Wollie-SDK/tree/v0.6.0)
 
-Use Wollie build 197 or later and a compatible HTTPS server offering `mini/service-v1` with Argo enabled. Managed Cloud currently allows consultation only. For the manual path choose **Apps → Discover → Install from GitHub**, enter `simonerom/Wollie-App-Argo` and select `0.3.0`. Check the green verification badge and permissions, then select the schools this installation may use.
+Use Wollie build 200 or later and a compatible HTTPS server offering `mini/service-v1` with Argo enabled. Managed Cloud currently allows consultation only. For the manual path choose **Apps → Discover → Install from GitHub**, enter `simonerom/Wollie-App-Argo` and select `0.3.1`. Check the green verification badge and permissions, then select the schools this installation may use.
 
 For an in-place upgrade of the [0.2.0 read-only agenda](https://github.com/simonerom/Wollie-App-Argo/releases/tag/v0.2.0), use the same repository and teacher profile. Resolve outstanding requests before updating or disabling the app. A local package import has a separate installation identity.
 
@@ -60,3 +60,8 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node test_
 The tests exercise the SDK preview with fictional data, including all nine types of proposed change. They cannot establish that a specific school's register accepts a proposal. Never add credentials, live identifiers, real marks or school records to fixtures.
 
 The `legacy/` directory contains the previous 0.2.0 implementation and its original connector policy for reference. It is excluded from the three-file package.
+
+
+## Server component
+
+This version requires client 200 or later, host 0.7.13 or later and service API 1, schema 1. The three-file mini app and the [reviewed service](service/README.md) build separately. Updating the mini app never replaces a server component. Existing connections, data and confirmation history stay with the same profile.
