@@ -60,6 +60,11 @@ _QUERIES = {
     "students": _CLASS_DAY,
     "class_teachers": _CLASS_DAY,
     "assessments": _CLASS_DAY,
+    "signature_subjects": _schema("Subjects", {**_CLASS, "period": Period}),
+    "colleague_journal": _CLASS_DAY,
+    "shared_assessments": _CLASS_DAY,
+    "shared_grades": _schema("SharedGrades", {**_CLASS, "subject_id": Record, "assessment_id": Record}),
+    "oral_marks": _CLASS_DAY,
     "journal": _schema("Journal", {"date": Day}, {"class_id": _text(200), "class_label": _text(200)}),
     "attendance": _schema("Attendance", _CLASS, {"period": Period}),
     "assessment_grades": _schema("Grades", {**_CLASS, "subject_id": Record, "assessment_id": Record}),
@@ -86,6 +91,10 @@ _CHANGES = {
     "update_event": _schema("UpdateEvent", {**_CLASS, "event_id": Record},
                             {**_EVENT, **_TIMES, "target_date": Day}),
     "delete_event": _schema("DeleteEvent", {**_CLASS, "event_id": Record}),
+    "sign_lesson": _schema("SignLesson", {**_LESSON, "period": Period}),
+    "unsign_lesson": _schema("UnsignLesson", {**_LESSON, "period": Period}),
+    "add_signed_lesson": _schema("AddSigned", {**_CLASS, "period": Period, "subject_id": Record}),
+    "switch_lesson": _schema("SwitchLesson", {**_LESSON, "period": Period, "subject_id": Record}),
     "lesson_topic": _schema("Topic", _CONTENT, {**_MODE, "private_description": Prose}),
     "lesson_homework": _schema("Homework", _CONTENT, {
         **_MODE, "slot": Annotated[int, Field(ge=1, le=3)], "due_date": Day, "clear_due_date": bool}),
@@ -169,6 +178,11 @@ _ROWS = {
     "class_teachers": _fields("pk nome cognome classiEMaterie"),
     "events": _fields("id startDate endDate allDay calendarId title description docente owner "
                       "flgVisibileFamiglia visible_to_families"),
+    "signature_subjects": _fields("subject_id subject"),
+    "colleague_journal": _fields("datGiorno numOra desMateria materia flgPresente nominativoDocente "
+                                 "previstaDaOrario desArgomento lezioneDocente"),
+    "shared_assessments": {**_TEST, **_fields("own teacher")},
+    "oral_marks": _fields("date surname name code subject own teacher"),
     "journal": _LESSON_FIELDS,
     "lessons": _LESSON_FIELDS,
     "students": _STUDENT,
@@ -186,6 +200,8 @@ _ROWS = {
 }
 _OBJECTS = {
     "school_schedule": _fields("timezone", closed=[None], bells=[_fields("first last start end")]),
+    "shared_grades": {"assessment": _ROWS["shared_assessments"], "students": [
+        _fields("student_id surname name grade_status", grade=_fields("code type"))]},
     "assessment_grades": {"assessment": _TEST, "students": [
         _fields("student_id surname name grade_status", grade=_fields("code type"))]},
     "notice_detail": {"message": _NOTICE, "attachments": [_fields("pk desFile desAllegato datPubblicazione")]},

@@ -1,3 +1,4 @@
+import { signatureKinds } from './signatures.js';
 function scope(plan) {
     const a = plan.input;
     switch (a.kind) {
@@ -14,6 +15,14 @@ function scope(plan) {
     }
 }
 export function changesOverlap(left, right) {
+    if (signatureKinds.has(left.input.kind) || signatureKinds.has(right.input.kind)) {
+        const [s,other] = signatureKinds.has(left.input.kind) ? [left,right] : [right,left];
+        const a = s.input, b = other.input;
+        if (['create_event','update_event','delete_event','create_reception'].includes(b.kind)) return false;
+        if (a.date !== b.date || a.class_id !== b.class_id) return false;
+        const period = b.period ?? other.before?.numOra ?? other.before?.period ?? other.before?.lesson?.numOra;
+        return !period || period === a.period;
+    }
     const eventId = (p) => 'event_id' in p.input ? p.input.event_id : undefined;
     const leftEvent = eventId(left), rightEvent = eventId(right);
     if (leftEvent && leftEvent === rightEvent)

@@ -26,10 +26,11 @@ class Argo(unittest.TestCase):
         self.assertLessEqual(len(self.raw), 32768)
         app = json.loads(self.raw)["payload"]
         self.assertEqual(app["manifest"]["service"], "argo")
-        self.assertEqual(len(app["manifest"]["reads"]), 15)
+        self.assertEqual(len(app["manifest"]["reads"]), 20)
         self.assertEqual(set(self.user.actions("nord")), {
             "create_event", "update_event", "delete_event", "lesson_topic", "lesson_homework",
-            "create_entry", "record_grades", "create_reception", "set_school_schedule"
+            "create_entry", "record_grades", "create_reception", "set_school_schedule",
+            "sign_lesson", "unsign_lesson", "add_signed_lesson", "switch_lesson"
         })
         self.assertEqual(self.user.actions("sud"), [])
         self.assertNotIn("innerHTML", app["frontend"])

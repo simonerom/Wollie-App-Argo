@@ -1,3 +1,4 @@
+import { signatureKinds, signatureInput, signaturePlan, signatureWorkflow } from './signatures.js';
 import { expectedReceptions, receptionBaseline, receptionInput, receptionRange, receptionWire, verifyReceptions } from './receptions.js';
 import { canonical } from './archive.js';
 import { ArgoError, context, day, object, recordId, text } from './types.js';
@@ -97,7 +98,22 @@ export function createArgoChanges(deps) {
         }
         return { event };
     }
+    const signatures = signatureWorkflow(deps,checked);
     async function prepare(raw) {
+        if (object(raw) && signatureKinds.has(raw.kind)) {
+            const s = await school(text(raw.connection_id,120));
+            const input = signatureInput(raw,s,deps.now());
+            const binding = await host.signatureBinding(input.connection_id);
+            const {reader,classLabel} = await checked(s,input.class_id,input.date);
+            const plan = await signaturePlan(input,reader,binding);
+            writeRequest(plan.wireKind,plan.wire);
+            if (plan.remove) writeRequest('signature',plan.remove);
+            if (!classLabel || !same(s,await school(input.connection_id)) || binding !== await host.signatureBinding(input.connection_id))
+                refused('Verify the school and account.');
+            const createdAt = deps.now();
+            return saveProposal({id:deps.newId(),school:s,classLabel,input,...plan,createdAt,
+                expiresAt:new Date(Date.parse(createdAt)+PROPOSAL_LIFETIME_MS).toISOString()});
+        }
         if (object(raw) && raw.kind === 'record_grades') {
             const input = gradeInput(raw), s = await school(input.connection_id);
             const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(new Date(deps.now()));
@@ -340,6 +356,7 @@ export function createArgoChanges(deps) {
         await checkBlockers(p);
         if (!await store.claim(id))
             return store.get(id);
+        if (signatureKinds.has(p.input.kind)) return signatures.execute(p,token);
         let sent = false;
         try {
             const a = p.input;
@@ -404,6 +421,8 @@ export function createArgoChanges(deps) {
         const id = saved.plan.id;
         const plan = saved.plan.input.kind === 'record_grades' && saved.result.grade_review
             ? reviewedPlan(saved.plan, saved.result.grade_review) : saved.plan;
+        if (signatureKinds.has(plan.input.kind) && (saved.state === 'unknown'
+            || (saved.state === 'sent' && await store.executionExpired(id)))) return signatures.recover(saved);
         if (saved.state === 'unknown')
             return readOutcome(plan, 'unknown');
         if ((saved.state === 'sent' || saved.state === 'executing') && await store.executionExpired(id)) {

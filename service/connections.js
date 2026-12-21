@@ -1,9 +1,18 @@
+import {digest} from './src/argo/archive.js';
+import {ArgoError} from './src/argo/types.js';
 import {createArgoReader} from './src/argo/client.js';
 import {createArgoWriter} from './src/argo/writer.js';
 
 // The operator binds a server-authenticated owner and transport. No credentials enter page data.
 export function createConnectionHost(db, ownerId, access, readTransport, writeTransport) {
     return {
+        async signatureBinding(id) {
+            const row = await db.getFirstAsync(
+                "SELECT identity_key,updated_at FROM argo_connection WHERE owner_id=? AND id=? AND state='connected'",
+                [ownerId,id]);
+            if (!row?.identity_key || !row.updated_at) throw new ArgoError('auth','Reconnect this school.');
+            return digest([ownerId,id,row.identity_key,row.updated_at]);
+        },
         async connections() {
             const rows = await db.getAllAsync(
                 "SELECT id,school_code,school_name,school_year,state FROM argo_connection WHERE owner_id=? AND state<>'disconnected' ORDER BY school_name,id",

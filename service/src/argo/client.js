@@ -1,3 +1,4 @@
+import { freeContext, period, snapshot } from './signatures.js';
 import { receptionRange, receptionReader } from './receptions.js';
 import { assessmentReader } from './assessment-reader.js';
 import { classroomReader } from './classroom-reader.js';
@@ -11,6 +12,7 @@ const RULES = Object.freeze({
     events: { path: 'calendario/eventi', keys: ['classiMaterie', 'data', 'mostraTutti'] },
     timetable: { path: 'orario/datiorariopersonale', keys: [] },
     history: { path: 'lezioni/conteggioore', keys: ['pkClasseSelezionata', 'annoScolastico', 'dataInizio', 'dataFine'] },
+    free_period: { path:'lezioni/datifirmalibera', keys:['ora','data','pkclasse'] },
     journal: { path: 'lezioni/giornalediclasse', keys: ['pkclassi', 'data'] },
     reminder: { path: 'calendario/eventi/appunto', keys: ['pkpromemoria', 'data'] },
     reminders: { path: 'appunti', keys: ['classiMaterie', 'data', 'mostraTutti'] },
@@ -61,6 +63,10 @@ export function readRequest(operation, input) {
         text(input.nomeFile, 500);
     if (operation === 'attendance' && (!Number.isInteger(input.numOra) || Number(input.numOra) < 1 || Number(input.numOra) > 24))
         throw new ArgoError('invalid_input', 'Select a numbered period (1–24).');
+    if (operation === 'free_period') {
+        period(input.ora);
+        text(input.pkclasse,200);
+    }
     if (operation === 'assessment_subjects')
         text(input.pkclasse, 200);
     if (operation === 'grade_codes' && !Number.isSafeInteger(input.prgScuola))
@@ -221,6 +227,30 @@ export function createArgoReader(deps) {
             return found.length ? select(found[0], ['pk', 'datGiorno', 'desAnnotazioni', 'desMittente', 'docente',
                 'owner', 'modificabile', 'flgVisibileFamiglia', 'flgCompletato', 'oraInizio', 'oraFine',
                 'numAnno', 'prgScuola', 'prgClasse', 'prgProgressivo', 'prgAnagrafe']) : null;
+        },
+        async signatureRows(a) {
+            const result = data(await read('journal',{pkclassi:[text(a.class_id,200)],data:day(a.date)}));
+            if (result.registroBloccato === true || result.richiestaPin === true)
+                throw new ArgoError('permission','Check signature access in didUP.');
+            return snapshot(rows(result.giornale),a);
+        },
+        async freePeriod(classPk,date,num) {
+            const selected = rows(data(await read('classes',{data:day(date)})).classi).filter(c=>c.pk === classPk);
+            const cls = selected[0];
+            if (!cls || selected.some(c=>c.prgClasse !== cls.prgClasse || c.prgScuola !== cls.prgScuola || c.numAnno !== cls.numAnno))
+                throw new ArgoError('permission','Choose a single class at this school.');
+            const result = await read('free_period',{ora:period(num),data:date,pkclasse:classPk});
+            return freeContext(result,cls,date,num,school.schoolYear);
+        },
+        async colleagueJournal(classPk,date) {
+            const list = rows(data(await read('journal',{pkclassi:[text(classPk,200)],data:day(date)})).giornale);
+            return list.filter(r=>r.lezioneDocente === false && r.libera !== true && r.prgAnagrafe !== -1).map(r=>{
+                if (r.pkClasse !== classPk || day(r.datGiorno?.slice(0,10)) !== date)
+                    throw new ArgoError('invalid_response','Unexpected class journal context.');
+                period(r.numOra);
+                return select(r,['datGiorno','numOra','desMateria','materia','flgPresente','nominativoDocente',
+                    'previstaDaOrario','desArgomento','lezioneDocente']);
+            });
         },
         async editableLesson(classPk, date, lessonId) {
             const found = rows(data(await read('journal', { pkclassi: [text(classPk, 200)], data: day(date) })).giornale)

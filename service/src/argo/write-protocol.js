@@ -1,3 +1,4 @@
+import { signaturePaths, validateSignatureWire } from './signatures.js';
 import { validateReceptionWire } from './receptions.js';
 import { validateGradeWire } from './grades.js';
 import { ArgoError, day, object, recordId, text } from './types.js';
@@ -117,7 +118,9 @@ export function lessonField(a) {
 export function dueField(a) { return `datCompiti${(a.slot ?? 1) === 1 ? '' : a.slot}`; }
 const gradePaths = { oral_grades: 'valutazioni/valutazioniclasse', written_grades: 'valutazioniscritte/salvavalutazioniscritte' };
 export function writeRequest(kind, body) {
-    if (kind === 'oral_grades' || kind === 'written_grades')
+    if (Object.hasOwn(signaturePaths,kind))
+        validateSignatureWire(kind,body);
+    else if (kind === 'oral_grades' || kind === 'written_grades')
         validateGradeWire(kind, body);
     else if (kind === 'create_reception')
         validateReceptionWire(body);
@@ -178,6 +181,8 @@ export function writeRequest(kind, body) {
     const encoded = JSON.stringify(body);
     if (new TextEncoder().encode(encoded).length > 64_000)
         throw new ArgoError('invalid_input', 'The preserved register data exceeds the safe request size; use didUP.');
+    if (Object.hasOwn(signaturePaths,kind))
+        return {url:'https://didattica.portaleargo.it/wsxrest/api/rest/'+signaturePaths[kind],body:encoded};
     if (kind === 'oral_grades' || kind === 'written_grades')
         return { url: 'https://didattica.portaleargo.it/wsxrest/api/rest/' + gradePaths[kind], body: encoded };
     return { url: 'https://didattica.portaleargo.it/wsxrest/api/rest/' + (kind === 'create_reception' ? 'ricevimentodocente/addeditricevimento' : kind === 'save_topic' ? 'lezioni/attivita' : kind === 'create_entry' ? 'appello/evento' : 'appunti/appunto'), body: encoded };
@@ -192,8 +197,8 @@ export function assertWriteWire(url, method, encoded) {
     catch { }
     if (!object(body))
         throw new ArgoError('invalid_input', 'Invalid Argo write body.');
-    for (const kind of ['oral_grades', 'written_grades']) {
-        if (url.endsWith('/' + gradePaths[kind]) && writeRequest(kind, body).url === url)
+    for (const [kind,path] of Object.entries({...gradePaths,...signaturePaths})) {
+        if (url.endsWith('/' + path) && writeRequest(kind, body).url === url)
             return;
     }
     const kind = url.endsWith('/ricevimentodocente/addeditricevimento') ? 'create_reception' : url.endsWith('/appello/evento') ? 'create_entry' : url.endsWith('/lezioni/attivita') ? 'save_topic' : body.azione === 'D' ? 'delete_reminder' : 'save_reminder';

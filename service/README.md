@@ -17,6 +17,12 @@ The server operator reviews and pins the engine separately from the installable 
 
 The host provides authenticated access to owner-scoped storage, permissions, approvals and transport. The engine reuses the established school connection and archive identifiers. This repository does not provision infrastructure or perform a data migration when built. Third-party apps can use the authorized service operations through the published SDK.
 
+## Reviewed signatures and shared records
+
+Version 0.4.0 adds four teacher-only signature proposals. A switch binds the original row, in-person target subject, school account, class, date and period. It checkpoints both sends, rechecks attendance and the period, and requires a newly observed signature before attempting removal. Recovery reads the register without replaying either step. The transport accepts only the two reviewed request shapes and never uses a lesson deletion to remove a signature.
+
+These tests use simulated responses. Verify the supported school configuration before rollout, including co-teaching and the provider’s acceptance of adding the new signature while the original is present. Use didUP for protected lessons. Shared journal and assessment queries always use the current teacher’s access and do not provide a write path for other teachers’ rows.
+
 ## Data policy
 
 The portable Python component in `policy.py` validates operations before the trusted host reads data or prepares a proposal. It accepts plain data and has no access to the database, transport or credentials. The host checks authorization and confirmation separately. Only the server operator can update these rules.
@@ -33,4 +39,4 @@ The build also emits `dist/policy.py` and records its SHA-256 digest in the rele
 
 ## Adapter
 
-The reviewed server also binds `adapter.py` to its authorization, storage, transport and confirmation services. This privileged component has its own digest in the release manifest. Run the tests locally using the injected fixture. The web package cannot provide a binding, request a raw database handle or install Python code. See the [service build contract](https://github.com/simonerom/Wollie-SDK/blob/v0.6.0/ENGINES.md).
+The reviewed server also binds `adapter.py` to its authorization, storage, transport and confirmation services. This privileged component has its own digest in the release manifest. Run the tests locally using the injected fixture. The web package cannot provide a binding, request a raw database handle or install Python code. See the [service build contract](https://github.com/simonerom/Wollie-SDK/blob/v0.7.0/ENGINES.md).

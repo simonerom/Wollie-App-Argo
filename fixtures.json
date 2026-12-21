@@ -1,1384 +1,1723 @@
 {
- "allow": {
-  "service": "argo",
-  "reads": {
-   "classes": {
-    "operation": "classes"
-   },
-   "timetable": {
-    "operation": "timetable"
-   },
-   "events": {
-    "operation": "events"
-   },
-   "journal": {
-    "operation": "journal"
-   },
-   "lessons": {
-    "operation": "lessons"
-   },
-   "students": {
-    "operation": "students"
-   },
-   "attendance": {
-    "operation": "attendance"
-   },
-   "entry_reasons": {
-    "operation": "entry_reasons"
-   },
-   "class_teachers": {
-    "operation": "class_teachers"
-   },
-   "assessments": {
-    "operation": "assessments"
-   },
-   "assessment_grades": {
-    "operation": "assessment_grades"
-   },
-   "receptions": {
-    "operation": "receptions"
-   },
-   "noticeboard": {
-    "operation": "noticeboard"
-   },
-   "notice_detail": {
-    "operation": "notice_detail"
-   },
-   "school_schedule": {
-    "operation": "school_schedule"
-   }
-  },
-  "writes": [
-   "create_event",
-   "update_event",
-   "delete_event",
-   "lesson_topic",
-   "lesson_homework",
-   "create_entry",
-   "record_grades",
-   "create_reception",
-   "set_school_schedule"
-  ]
- },
- "connections": {
-  "nord": {
-   "name": "Liceo Nord",
-   "context": {
-    "date": "2026-12-17"
-   },
-   "replies": [
-    {
-     "route": "classes",
-     "body": {
-      "date": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "kind": "classes",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "cl1C",
-        "desDenominazione": 1,
-        "desSezione": "C"
-       },
-       {
-        "pk": "cl3B",
-        "desDenominazione": 3,
-        "desSezione": "B"
-       }
-      ]
-     }
-    },
-    {
-     "route": "journal",
-     "body": {
-      "class_id": "cl1C",
-      "date": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "kind": "journal",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "planned",
-        "numOra": 1,
-        "datGiorno": "2026-12-17",
-        "desMateria": "Informatica",
-        "flgPresente": "N"
-       },
-       {
-        "pk": "lesson-civic",
-        "datGiorno": "2026-12-17",
-        "numOra": 1,
-        "desMateria": "Educazione civica",
-        "flgPresente": "S",
-        "lezioneDocente": true,
-        "desArgomento": "Cittadinanza digitale",
-        "desArgomentoProf": "Solo per il docente",
-        "desCompiti": "Leggere il capitolo 2",
-        "datCompiti": "2026-12-19"
-       },
-       {
-        "pk": "lesson-network",
-        "numOra": 2,
-        "datGiorno": "2026-12-17",
-        "desMateria": "Informatica",
-        "flgPresente": "S",
-        "desArgomento": "Sicurezza in rete"
-       }
-      ]
-     }
-    },
-    {
-     "route": "events",
-     "body": {
-      "class_id": "cl1C",
-      "date": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "kind": "events",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "id": "event-one",
-        "startDate": "2026-12-17T10:20:00Z",
-        "endDate": "2026-12-17T11:10:00Z",
-        "calendarId": 2,
-        "title": "Verifica di informatica",
-        "description": "Esercizi e domande",
-        "docente": "Mario Blu",
-        "owner": true,
-        "visible_to_families": true
-       },
-       {
-        "id": "event-two",
-        "startDate": "2026-12-17T12:15:00",
-        "calendarId": 2,
-        "title": "Ripasso",
-        "docente": "Sofia Rosa",
-        "owner": false,
-        "visible_to_families": false
-       }
-      ],
-      "next_offset": 2
-     }
-    },
-    {
-     "route": "events",
-     "body": {
-      "class_id": "cl1C",
-      "date": "2026-12-17",
-      "offset": 2
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "kind": "events",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "id": "event-three",
-        "startDate": "2026-12-17T13:15:00",
-        "title": "Incontro",
-        "docente": "Sofia Rosa",
-        "owner": false,
-        "visible_to_families": null
-       }
-      ]
-     }
-    },
-    {
-     "route": "students",
-     "body": {
-      "class_id": "cl1C",
-      "date": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "kind": "students",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "s1",
-        "cognome": "Rossi",
-        "nome": "Anna"
-       },
-       {
-        "pk": "s2",
-        "cognome": "Verdi",
-        "nome": "Leo"
-       },
-       {
-        "pk": "s3",
-        "cognome": "Bianco",
-        "nome": "Mia"
-       }
-      ]
-     }
-    },
-    {
-     "route": "class_teachers",
-     "body": {
-      "class_id": "cl1C",
-      "date": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "kind": "class_teachers",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "t1",
-        "nome": "Dario",
-        "cognome": "Viola",
-        "classiEMaterie": "Coordinatore · Sostegno"
-       }
-      ]
-     }
-    },
-    {
-     "route": "attendance",
-     "body": {
-      "class_id": "cl1C",
-      "date": "2026-12-17",
-      "period": 1
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "kind": "attendance",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "s1",
-        "cognome": "Rossi",
-        "nome": "Anna",
-        "attendance_available": true,
-        "assenzeGiorno": null,
-        "hourly_attendance": [
-         {
-          "period": 1,
-          "status": "present"
-         }
-        ]
-       },
-       {
-        "pk": "s2",
-        "cognome": "Verdi",
-        "nome": "Leo",
-        "attendance_available": true,
-        "assenzeGiorno": {
-         "assente": true,
-         "listaAssenze": [
-          {
-           "descrizioneEvento": "Assente"
-          }
-         ]
-        },
-        "hourly_attendance": [
-         {
-          "period": 1,
-          "status": "absent"
-         }
-        ]
-       },
-       {
-        "pk": "s3",
-        "cognome": "Bianco",
-        "nome": "Mia",
-        "attendance_available": false,
-        "assenzeGiorno": null,
-        "hourly_attendance": [
-         {
-          "period": 1,
-          "status": "unknown"
-         }
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "route": "entry_reasons",
-     "body": {},
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "kind": "entry_reasons",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "codAssenza": "RG1",
-        "desDescrizione": "Mezzi di trasporto"
-       }
-      ]
-     }
-    },
-    {
-     "route": "lessons",
-     "body": {
-      "class_id": "cl1C",
-      "start": "2026-09-01",
-      "end": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "kind": "lesson_history",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "lesson-civic",
-        "datGiorno": "2026-12-17",
-        "numOra": 1,
-        "desMateria": "Educazione civica",
-        "flgPresente": "S",
-        "lezioneDocente": true,
-        "desArgomento": "Cittadinanza digitale",
-        "desArgomentoProf": "Solo per il docente",
-        "desCompiti": "Leggere il capitolo 2",
-        "datCompiti": "2026-12-19"
-       },
-       {
-        "pk": "earlier",
-        "datGiorno": "2026-12-10",
-        "numOra": 2,
-        "desMateria": "Informatica",
-        "desArgomento": "Internet",
-        "flgPresente": "S"
-       }
-      ]
-     }
-    },
-    {
-     "route": "lessons",
-     "body": {
-      "class_id": "cl3B",
-      "start": "2026-09-01",
-      "end": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "kind": "lesson_history",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "another",
-        "datGiorno": "2026-12-10",
-        "numOra": 3,
-        "desMateria": "Informatica",
-        "desArgomento": "Logica",
-        "flgPresente": "S"
-       }
-      ]
-     }
-    },
-    {
-     "route": "journal",
-     "body": {
-      "class_id": "cl3B",
-      "date": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "kind": "journal",
-      "source": "saved",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "old",
-        "datGiorno": "2026-12-17",
-        "numOra": 1,
-        "desMateria": "Educazione civica",
-        "flgPresente": "S",
-        "lezioneDocente": true,
-        "desArgomento": "Attività da una copia",
-        "desArgomentoProf": "Solo per il docente",
-        "desCompiti": "Leggere il capitolo 2",
-        "datCompiti": "2026-12-19"
-       }
-      ],
-      "capturedAt": "2026-12-17T07:20:00Z"
-     }
-    },
-    {
-     "route": "events",
-     "body": {
-      "class_id": "cl3B",
-      "date": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "kind": "events",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": []
-     }
-    },
-    {
-     "route": "assessments",
-     "body": {
-      "class_id": "cl1C",
-      "date": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "kind": "assessments",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "test",
-        "date": "2026-12-09",
-        "class_label": "1C",
-        "subject_id": "inf",
-        "subject": "Informatica",
-        "description": "Reti e protocolli",
-        "type": "written"
-       }
-      ]
-     }
-    },
-    {
-     "route": "assessment_grades",
-     "body": {
-      "class_id": "cl1C",
-      "date": "2026-12-17",
-      "subject_id": "inf",
-      "assessment_id": "test"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "kind": "assessment_grades",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": {
-       "assessment": {
-        "pk": "test",
-        "date": "2026-12-09",
-        "class_label": "1C",
-        "subject_id": "inf",
-        "subject": "Informatica",
-        "description": "Reti e protocolli",
-        "type": "written"
-       },
-       "students": [
-        {
-         "surname": "Rossi",
-         "name": "Anna",
-         "student_id": "s1",
-         "grade": {
-          "code": "8"
-         },
-         "grade_status": "recorded"
-        },
-        {
-         "surname": "Verdi",
-         "name": "Leo",
-         "student_id": "s2",
-         "grade": null,
-         "grade_status": "ungraded"
-        },
-        {
-         "surname": "Bianco",
-         "name": "Mia",
-         "student_id": "s3",
-         "grade": null,
-         "grade_status": "not_returned"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "route": "receptions",
-     "body": {
-      "start": "2026-12-17",
-      "end": "2026-12-31"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "kind": "receptions",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "id": "r",
-        "date": "2026-12-18",
-        "start": "10:00",
-        "end": "11:00",
-        "capacity": 4,
-        "bookings": 2,
-        "active": true,
-        "periodic": true,
-        "location": "Aula 1"
-       }
-      ]
-     }
-    },
-    {
-     "route": "noticeboard",
-     "body": {},
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "kind": "noticeboard",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "notice",
-        "datPubblicazione": "2026-12-14",
-        "desMessaggio": "Calendario degli scrutini",
-        "desMittente": "Segreteria",
-        "datScadenza": "2026-12-20",
-        "numAllegati": 1
-       }
-      ]
-     }
-    },
-    {
-     "route": "notice_detail",
-     "body": {
-      "message_id": "notice"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "kind": "notice_detail",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": {
-       "message": {
-        "pk": "notice",
-        "datPubblicazione": "2026-12-14",
-        "desMessaggio": "Calendario degli scrutini",
-        "desMittente": "Segreteria",
-        "datScadenza": "2026-12-20",
-        "numAllegati": 1
-       },
-       "attachments": [
-        {
-         "desFile": "Calendario.pdf"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "route": "timetable",
-     "body": {},
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "kind": "timetable",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "descrizione": "Primo periodo",
-        "dtInizio": "2026-09-10",
-        "dtFine": "2027-01-30",
-        "lessons": [
-         {
-          "pkClasse": "cl1C",
-          "numClasse": 1,
-          "desSezione": "C",
-          "numGiorno": 4,
-          "numOra": 1,
-          "desMateria": "Informatica"
-         }
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "route": "school_schedule",
-     "body": {},
-     "response": {
-      "school": {
-       "schoolName": "Liceo Nord",
-       "schoolCode": "LAB01",
-       "schoolYear": 2026
-      },
-      "schedule": {
-       "bells": [
-        {
-         "first": 1,
-         "last": 1,
-         "start": "08:30",
-         "end": "09:20"
-        },
-        {
-         "first": 2,
-         "last": 2,
-         "start": "09:20",
-         "end": "10:10"
-        }
-       ],
-       "timezone": "Europe/Rome",
-       "closed": [
-        "2026-12-25"
-       ]
-      }
-     }
-    }
-   ]
-  },
-  "sud": {
-   "name": "Liceo Sud",
-   "context": {
-    "date": "2026-12-17",
-    "writes": []
-   },
-   "replies": [
-    {
-     "route": "classes",
-     "body": {
-      "date": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "kind": "classes",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "cl1C",
-        "desDenominazione": 1,
-        "desSezione": "C"
-       },
-       {
-        "pk": "cl3B",
-        "desDenominazione": 3,
-        "desSezione": "B"
-       }
-      ]
-     }
-    },
-    {
-     "route": "journal",
-     "body": {
-      "class_id": "cl1C",
-      "date": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "kind": "journal",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "planned",
-        "numOra": 1,
-        "datGiorno": "2026-12-17",
-        "desMateria": "Informatica",
-        "flgPresente": "N"
-       },
-       {
-        "pk": "lesson-civic",
-        "datGiorno": "2026-12-17",
-        "numOra": 1,
-        "desMateria": "Educazione civica",
-        "flgPresente": "S",
-        "lezioneDocente": true,
-        "desArgomento": "Ambiente e risorse",
-        "desArgomentoProf": "Solo per il docente",
-        "desCompiti": "Leggere il capitolo 2",
-        "datCompiti": "2026-12-19"
-       },
-       {
-        "pk": "lesson-network",
-        "numOra": 2,
-        "datGiorno": "2026-12-17",
-        "desMateria": "Informatica",
-        "flgPresente": "S",
-        "desArgomento": "Sicurezza in rete"
-       }
-      ]
-     }
-    },
-    {
-     "route": "events",
-     "body": {
-      "class_id": "cl1C",
-      "date": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "kind": "events",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "id": "event-one",
-        "startDate": "2026-12-17T10:20:00Z",
-        "endDate": "2026-12-17T11:10:00Z",
-        "calendarId": 2,
-        "title": "Verifica di matematica",
-        "description": "Esercizi e domande",
-        "docente": "Mario Blu",
-        "owner": true,
-        "visible_to_families": true
-       },
-       {
-        "id": "event-two",
-        "startDate": "2026-12-17T12:15:00",
-        "calendarId": 2,
-        "title": "Ripasso",
-        "docente": "Sofia Rosa",
-        "owner": false,
-        "visible_to_families": false
-       }
-      ],
-      "next_offset": 2
-     }
-    },
-    {
-     "route": "events",
-     "body": {
-      "class_id": "cl1C",
-      "date": "2026-12-17",
-      "offset": 2
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "kind": "events",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "id": "event-three",
-        "startDate": "2026-12-17T13:15:00",
-        "title": "Incontro",
-        "docente": "Sofia Rosa",
-        "owner": false,
-        "visible_to_families": null
-       }
-      ]
-     }
-    },
-    {
-     "route": "students",
-     "body": {
-      "class_id": "cl1C",
-      "date": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "kind": "students",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "s1",
-        "cognome": "Rossi",
-        "nome": "Anna"
-       },
-       {
-        "pk": "s2",
-        "cognome": "Verdi",
-        "nome": "Leo"
-       },
-       {
-        "pk": "s3",
-        "cognome": "Bianco",
-        "nome": "Mia"
-       }
-      ]
-     }
-    },
-    {
-     "route": "class_teachers",
-     "body": {
-      "class_id": "cl1C",
-      "date": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "kind": "class_teachers",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "t1",
-        "nome": "Dario",
-        "cognome": "Viola",
-        "classiEMaterie": "Coordinatore · Sostegno"
-       }
-      ]
-     }
-    },
-    {
-     "route": "attendance",
-     "body": {
-      "class_id": "cl1C",
-      "date": "2026-12-17",
-      "period": 1
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "kind": "attendance",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "s1",
-        "cognome": "Rossi",
-        "nome": "Anna",
-        "attendance_available": true,
-        "assenzeGiorno": null,
-        "hourly_attendance": [
-         {
-          "period": 1,
-          "status": "present"
-         }
-        ]
-       },
-       {
-        "pk": "s2",
-        "cognome": "Verdi",
-        "nome": "Leo",
-        "attendance_available": true,
-        "assenzeGiorno": {
-         "assente": true,
-         "listaAssenze": [
-          {
-           "descrizioneEvento": "Assente"
-          }
-         ]
-        },
-        "hourly_attendance": [
-         {
-          "period": 1,
-          "status": "absent"
-         }
-        ]
-       },
-       {
-        "pk": "s3",
-        "cognome": "Bianco",
-        "nome": "Mia",
-        "attendance_available": false,
-        "assenzeGiorno": null,
-        "hourly_attendance": [
-         {
-          "period": 1,
-          "status": "unknown"
-         }
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "route": "entry_reasons",
-     "body": {},
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "kind": "entry_reasons",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "codAssenza": "RG1",
-        "desDescrizione": "Mezzi di trasporto"
-       }
-      ]
-     }
-    },
-    {
-     "route": "lessons",
-     "body": {
-      "class_id": "cl1C",
-      "start": "2026-09-01",
-      "end": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "kind": "lesson_history",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "lesson-civic",
-        "datGiorno": "2026-12-17",
-        "numOra": 1,
-        "desMateria": "Educazione civica",
-        "flgPresente": "S",
-        "lezioneDocente": true,
-        "desArgomento": "Ambiente e risorse",
-        "desArgomentoProf": "Solo per il docente",
-        "desCompiti": "Leggere il capitolo 2",
-        "datCompiti": "2026-12-19"
-       },
-       {
-        "pk": "earlier",
-        "datGiorno": "2026-12-10",
-        "numOra": 2,
-        "desMateria": "Informatica",
-        "desArgomento": "Internet",
-        "flgPresente": "S"
-       }
-      ]
-     }
-    },
-    {
-     "route": "lessons",
-     "body": {
-      "class_id": "cl3B",
-      "start": "2026-09-01",
-      "end": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "kind": "lesson_history",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "another",
-        "datGiorno": "2026-12-10",
-        "numOra": 3,
-        "desMateria": "Informatica",
-        "desArgomento": "Logica",
-        "flgPresente": "S"
-       }
-      ]
-     }
-    },
-    {
-     "route": "journal",
-     "body": {
-      "class_id": "cl3B",
-      "date": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "kind": "journal",
-      "source": "saved",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "old",
-        "datGiorno": "2026-12-17",
-        "numOra": 1,
-        "desMateria": "Educazione civica",
-        "flgPresente": "S",
-        "lezioneDocente": true,
-        "desArgomento": "Attività da una copia",
-        "desArgomentoProf": "Solo per il docente",
-        "desCompiti": "Leggere il capitolo 2",
-        "datCompiti": "2026-12-19"
-       }
-      ],
-      "capturedAt": "2026-12-17T07:20:00Z"
-     }
-    },
-    {
-     "route": "events",
-     "body": {
-      "class_id": "cl3B",
-      "date": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "kind": "events",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": []
-     }
-    },
-    {
-     "route": "assessments",
-     "body": {
-      "class_id": "cl1C",
-      "date": "2026-12-17"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "kind": "assessments",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "test",
-        "date": "2026-12-09",
-        "class_label": "1C",
-        "subject_id": "inf",
-        "subject": "Informatica",
-        "description": "Reti e protocolli",
-        "type": "written"
-       }
-      ]
-     }
-    },
-    {
-     "route": "assessment_grades",
-     "body": {
-      "class_id": "cl1C",
-      "date": "2026-12-17",
-      "subject_id": "inf",
-      "assessment_id": "test"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "kind": "assessment_grades",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": {
-       "assessment": {
-        "pk": "test",
-        "date": "2026-12-09",
-        "class_label": "1C",
-        "subject_id": "inf",
-        "subject": "Informatica",
-        "description": "Reti e protocolli",
-        "type": "written"
-       },
-       "students": [
-        {
-         "surname": "Rossi",
-         "name": "Anna",
-         "student_id": "s1",
-         "grade": {
-          "code": "8"
-         },
-         "grade_status": "recorded"
-        },
-        {
-         "surname": "Verdi",
-         "name": "Leo",
-         "student_id": "s2",
-         "grade": null,
-         "grade_status": "ungraded"
-        },
-        {
-         "surname": "Bianco",
-         "name": "Mia",
-         "student_id": "s3",
-         "grade": null,
-         "grade_status": "not_returned"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "route": "receptions",
-     "body": {
-      "start": "2026-12-17",
-      "end": "2026-12-31"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "kind": "receptions",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "id": "r",
-        "date": "2026-12-18",
-        "start": "10:00",
-        "end": "11:00",
-        "capacity": 4,
-        "bookings": 2,
-        "active": true,
-        "periodic": true,
-        "location": "Aula 1"
-       }
-      ]
-     }
-    },
-    {
-     "route": "noticeboard",
-     "body": {},
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "kind": "noticeboard",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "pk": "notice",
-        "datPubblicazione": "2026-12-14",
-        "desMessaggio": "Calendario degli scrutini",
-        "desMittente": "Segreteria",
-        "datScadenza": "2026-12-20",
-        "numAllegati": 1
-       }
-      ]
-     }
-    },
-    {
-     "route": "notice_detail",
-     "body": {
-      "message_id": "notice"
-     },
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "kind": "notice_detail",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": {
-       "message": {
-        "pk": "notice",
-        "datPubblicazione": "2026-12-14",
-        "desMessaggio": "Calendario degli scrutini",
-        "desMittente": "Segreteria",
-        "datScadenza": "2026-12-20",
-        "numAllegati": 1
-       },
-       "attachments": [
-        {
-         "desFile": "Calendario.pdf"
-        }
-       ]
-      }
-     }
-    },
-    {
-     "route": "timetable",
-     "body": {},
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "kind": "timetable",
-      "source": "live",
-      "checkedAt": "2026-12-17T08:12:00Z",
-      "data": [
-       {
-        "descrizione": "Primo periodo",
-        "dtInizio": "2026-09-10",
-        "dtFine": "2027-01-30",
-        "lessons": [
-         {
-          "pkClasse": "cl1C",
-          "numClasse": 1,
-          "desSezione": "C",
-          "numGiorno": 4,
-          "numOra": 1,
-          "desMateria": "Informatica"
-         }
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "route": "school_schedule",
-     "body": {},
-     "response": {
-      "school": {
-       "schoolName": "Liceo Sud",
-       "schoolCode": "LAB02",
-       "schoolYear": 2026
-      },
-      "schedule": {
-       "bells": [
-        {
-         "first": 1,
-         "last": 1,
-         "start": "08:30",
-         "end": "09:20"
-        },
-        {
-         "first": 2,
-         "last": 2,
-         "start": "09:20",
-         "end": "10:10"
-        }
-       ],
-       "timezone": "Europe/Rome",
-       "closed": [
-        "2026-12-25"
-       ]
-      }
-     }
-    }
-   ]
-  }
- },
- "examples": [
-  {
-   "connection": "nord",
-   "route": "classes",
-   "body": {
-    "date": "2026-12-17"
-   }
-  },
-  {
-   "connection": "nord",
-   "route": "events",
-   "body": {
-    "class_id": "cl1C",
-    "date": "2026-12-17"
-   }
-  },
-  {
-   "connection": "sud",
-   "route": "classes",
-   "body": {
-    "date": "2026-12-17"
-   }
-  },
-  {
-   "connection": "sud",
-   "route": "events",
-   "body": {
-    "class_id": "cl1C",
-    "date": "2026-12-17"
-   }
-  }
- ]
+"allow": {
+"service": "argo",
+"reads": {
+"classes": {
+"operation": "classes"
+},
+"timetable": {
+"operation": "timetable"
+},
+"events": {
+"operation": "events"
+},
+"journal": {
+"operation": "journal"
+},
+"lessons": {
+"operation": "lessons"
+},
+"students": {
+"operation": "students"
+},
+"attendance": {
+"operation": "attendance"
+},
+"entry_reasons": {
+"operation": "entry_reasons"
+},
+"class_teachers": {
+"operation": "class_teachers"
+},
+"assessments": {
+"operation": "assessments"
+},
+"assessment_grades": {
+"operation": "assessment_grades"
+},
+"receptions": {
+"operation": "receptions"
+},
+"noticeboard": {
+"operation": "noticeboard"
+},
+"notice_detail": {
+"operation": "notice_detail"
+},
+"school_schedule": {
+"operation": "school_schedule"
+},
+"signature_subjects": {
+"operation": "signature_subjects"
+},
+"colleague_journal": {
+"operation": "colleague_journal"
+},
+"shared_assessments": {
+"operation": "shared_assessments"
+},
+"shared_grades": {
+"operation": "shared_grades"
+},
+"oral_marks": {
+"operation": "oral_marks"
+}
+},
+"writes": [
+"create_event",
+"update_event",
+"delete_event",
+"lesson_topic",
+"lesson_homework",
+"create_entry",
+"record_grades",
+"create_reception",
+"set_school_schedule",
+"sign_lesson",
+"unsign_lesson",
+"add_signed_lesson",
+"switch_lesson"
+]
+},
+"connections": {
+"nord": {
+"name": "Liceo Nord",
+"context": {
+"date": "2026-12-17"
+},
+"replies": [
+{
+"route": "classes",
+"body": {
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "classes",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "cl1C",
+"desDenominazione": 1,
+"desSezione": "C"
+},
+{
+"pk": "cl3B",
+"desDenominazione": 3,
+"desSezione": "B"
+}
+]
+}
+},
+{
+"route": "journal",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "journal",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "planned",
+"numOra": 1,
+"datGiorno": "2026-12-17",
+"desMateria": "Informatica",
+"flgPresente": "N",
+"lezioneDocente": true
+},
+{
+"pk": "lesson-civic",
+"datGiorno": "2026-12-17",
+"numOra": 1,
+"desMateria": "Educazione civica",
+"flgPresente": "S",
+"lezioneDocente": true,
+"desArgomento": "Cittadinanza digitale",
+"desArgomentoProf": "Solo per il docente",
+"desCompiti": "Leggere il capitolo 2",
+"datCompiti": "2026-12-19"
+},
+{
+"pk": "lesson-network",
+"numOra": 2,
+"datGiorno": "2026-12-17",
+"desMateria": "Informatica",
+"flgPresente": "S",
+"desArgomento": "Sicurezza in rete"
+},
+{
+"pk": "cs",
+"numOra": 2,
+"desMateria": "Informatica",
+"datGiorno": "2026-12-17",
+"lezioneDocente": true,
+"flgPresente": "S"
+}
+]
+}
+},
+{
+"route": "events",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "events",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"id": "event-one",
+"startDate": "2026-12-17T10:20:00Z",
+"endDate": "2026-12-17T11:10:00Z",
+"calendarId": 2,
+"title": "Verifica di informatica",
+"description": "Esercizi e domande",
+"docente": "Mario Blu",
+"owner": true,
+"visible_to_families": true
+},
+{
+"id": "event-two",
+"startDate": "2026-12-17T12:15:00",
+"calendarId": 2,
+"title": "Ripasso",
+"docente": "Sofia Rosa",
+"owner": false,
+"visible_to_families": false
+}
+],
+"next_offset": 2
+}
+},
+{
+"route": "events",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17",
+"offset": 2
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "events",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"id": "event-three",
+"startDate": "2026-12-17T13:15:00",
+"title": "Incontro",
+"docente": "Sofia Rosa",
+"owner": false,
+"visible_to_families": null
+}
+]
+}
+},
+{
+"route": "students",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "students",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "s1",
+"cognome": "Rossi",
+"nome": "Anna"
+},
+{
+"pk": "s2",
+"cognome": "Verdi",
+"nome": "Leo"
+},
+{
+"pk": "s3",
+"cognome": "Bianco",
+"nome": "Mia"
+}
+]
+}
+},
+{
+"route": "class_teachers",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "class_teachers",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "t1",
+"nome": "Dario",
+"cognome": "Viola",
+"classiEMaterie": "Coordinatore · Sostegno"
+}
+]
+}
+},
+{
+"route": "attendance",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17",
+"period": 1
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "attendance",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "s1",
+"cognome": "Rossi",
+"nome": "Anna",
+"attendance_available": true,
+"assenzeGiorno": null,
+"hourly_attendance": [
+{
+"period": 1,
+"status": "present"
+}
+]
+},
+{
+"pk": "s2",
+"cognome": "Verdi",
+"nome": "Leo",
+"attendance_available": true,
+"assenzeGiorno": {
+"assente": true,
+"listaAssenze": [
+{
+"descrizioneEvento": "Assente"
+}
+]
+},
+"hourly_attendance": [
+{
+"period": 1,
+"status": "absent"
+}
+]
+},
+{
+"pk": "s3",
+"cognome": "Bianco",
+"nome": "Mia",
+"attendance_available": false,
+"assenzeGiorno": null,
+"hourly_attendance": [
+{
+"period": 1,
+"status": "unknown"
+}
+]
+}
+]
+}
+},
+{
+"route": "entry_reasons",
+"body": {},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "entry_reasons",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"codAssenza": "RG1",
+"desDescrizione": "Mezzi di trasporto"
+}
+]
+}
+},
+{
+"route": "lessons",
+"body": {
+"class_id": "cl1C",
+"start": "2026-09-01",
+"end": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "lesson_history",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "lesson-civic",
+"datGiorno": "2026-12-17",
+"numOra": 1,
+"desMateria": "Educazione civica",
+"flgPresente": "S",
+"lezioneDocente": true,
+"desArgomento": "Cittadinanza digitale",
+"desArgomentoProf": "Solo per il docente",
+"desCompiti": "Leggere il capitolo 2",
+"datCompiti": "2026-12-19"
+},
+{
+"pk": "earlier",
+"datGiorno": "2026-12-10",
+"numOra": 2,
+"desMateria": "Informatica",
+"desArgomento": "Internet",
+"flgPresente": "S"
+}
+]
+}
+},
+{
+"route": "lessons",
+"body": {
+"class_id": "cl3B",
+"start": "2026-09-01",
+"end": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "lesson_history",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "another",
+"datGiorno": "2026-12-10",
+"numOra": 3,
+"desMateria": "Informatica",
+"desArgomento": "Logica",
+"flgPresente": "S"
+}
+]
+}
+},
+{
+"route": "journal",
+"body": {
+"class_id": "cl3B",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "journal",
+"source": "saved",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "old",
+"datGiorno": "2026-12-17",
+"numOra": 1,
+"desMateria": "Educazione civica",
+"flgPresente": "S",
+"lezioneDocente": true,
+"desArgomento": "Attività da una copia",
+"desArgomentoProf": "Solo per il docente",
+"desCompiti": "Leggere il capitolo 2",
+"datCompiti": "2026-12-19"
+}
+],
+"capturedAt": "2026-12-17T07:20:00Z"
+}
+},
+{
+"route": "events",
+"body": {
+"class_id": "cl3B",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "events",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": []
+}
+},
+{
+"route": "assessments",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "assessments",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "test",
+"date": "2026-12-09",
+"class_label": "1C",
+"subject_id": "inf",
+"subject": "Informatica",
+"description": "Reti e protocolli",
+"type": "written"
+}
+]
+}
+},
+{
+"route": "assessment_grades",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17",
+"subject_id": "inf",
+"assessment_id": "test"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "assessment_grades",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": {
+"assessment": {
+"pk": "test",
+"date": "2026-12-09",
+"class_label": "1C",
+"subject_id": "inf",
+"subject": "Informatica",
+"description": "Reti e protocolli",
+"type": "written"
+},
+"students": [
+{
+"surname": "Rossi",
+"name": "Anna",
+"student_id": "s1",
+"grade": {
+"code": "8"
+},
+"grade_status": "recorded"
+},
+{
+"surname": "Verdi",
+"name": "Leo",
+"student_id": "s2",
+"grade": null,
+"grade_status": "ungraded"
+},
+{
+"surname": "Bianco",
+"name": "Mia",
+"student_id": "s3",
+"grade": null,
+"grade_status": "not_returned"
+}
+]
+}
+}
+},
+{
+"route": "receptions",
+"body": {
+"start": "2026-12-17",
+"end": "2026-12-31"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "receptions",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"id": "r",
+"date": "2026-12-18",
+"start": "10:00",
+"end": "11:00",
+"capacity": 4,
+"bookings": 2,
+"active": true,
+"periodic": true,
+"location": "Aula 1"
+}
+]
+}
+},
+{
+"route": "noticeboard",
+"body": {},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "noticeboard",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "notice",
+"datPubblicazione": "2026-12-14",
+"desMessaggio": "Calendario degli scrutini",
+"desMittente": "Segreteria",
+"datScadenza": "2026-12-20",
+"numAllegati": 1
+}
+]
+}
+},
+{
+"route": "notice_detail",
+"body": {
+"message_id": "notice"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "notice_detail",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": {
+"message": {
+"pk": "notice",
+"datPubblicazione": "2026-12-14",
+"desMessaggio": "Calendario degli scrutini",
+"desMittente": "Segreteria",
+"datScadenza": "2026-12-20",
+"numAllegati": 1
+},
+"attachments": [
+{
+"desFile": "Calendario.pdf"
+}
+]
+}
+}
+},
+{
+"route": "timetable",
+"body": {},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "timetable",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"descrizione": "Primo periodo",
+"dtInizio": "2026-09-10",
+"dtFine": "2027-01-30",
+"lessons": [
+{
+"pkClasse": "cl1C",
+"numClasse": 1,
+"desSezione": "C",
+"numGiorno": 4,
+"numOra": 1,
+"desMateria": "Informatica"
+}
+]
+}
+]
+}
+},
+{
+"route": "school_schedule",
+"body": {},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"schedule": {
+"bells": [
+{
+"first": 1,
+"last": 1,
+"start": "08:30",
+"end": "09:20"
+},
+{
+"first": 2,
+"last": 2,
+"start": "09:20",
+"end": "10:10"
+}
+],
+"timezone": "Europe/Rome",
+"closed": [
+"2026-12-25"
+]
+}
+}
+},
+{
+"route": "colleague_journal",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "colleague_journal",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"datGiorno": "2026-12-17",
+"numOra": 1,
+"lezioneDocente": false,
+"nominativoDocente": "Docente nord",
+"flgPresente": "S",
+"materia": "Laboratorio",
+"desArgomento": "Reti locali"
+}
+]
+}
+},
+{
+"route": "signature_subjects",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17",
+"period": 2
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "signature_subjects",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"subject_id": "civic",
+"subject": "Educazione civica"
+}
+]
+}
+},
+{
+"route": "shared_assessments",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "shared_assessments",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "itp",
+"date": "2026-12-17",
+"subject": "Laboratorio",
+"subject_id": "lab",
+"type": "practical",
+"own": false,
+"teacher": "Docente nord",
+"description": "Prova di laboratorio"
+}
+]
+}
+},
+{
+"route": "shared_grades",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17",
+"assessment_id": "itp",
+"subject_id": "lab"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "shared_grades",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": {
+"assessment": {
+"pk": "itp",
+"date": "2026-12-17",
+"subject": "Laboratorio",
+"subject_id": "lab",
+"type": "practical",
+"own": false,
+"teacher": "Docente nord",
+"description": "Prova di laboratorio"
+},
+"students": [
+{
+"surname": "Verdi",
+"name": "Ada",
+"grade_status": "recorded",
+"grade": {
+"code": "7",
+"type": "V"
+}
+}
+]
+}
+}
+},
+{
+"route": "oral_marks",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Nord",
+"schoolCode": "LAB01",
+"schoolYear": 2026
+},
+"kind": "oral_marks",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"date": "2026-12-17",
+"subject": "Laboratorio",
+"surname": "Verdi",
+"name": "Ada",
+"code": "8",
+"own": false,
+"teacher": "Docente nord"
+}
+]
+}
+}
+]
+},
+"sud": {
+"name": "Liceo Sud",
+"context": {
+"date": "2026-12-17",
+"writes": []
+},
+"replies": [
+{
+"route": "classes",
+"body": {
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "classes",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "cl1C",
+"desDenominazione": 1,
+"desSezione": "C"
+},
+{
+"pk": "cl3B",
+"desDenominazione": 3,
+"desSezione": "B"
+}
+]
+}
+},
+{
+"route": "journal",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "journal",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "planned",
+"numOra": 1,
+"datGiorno": "2026-12-17",
+"desMateria": "Informatica",
+"flgPresente": "N",
+"lezioneDocente": true
+},
+{
+"pk": "lesson-civic",
+"datGiorno": "2026-12-17",
+"numOra": 1,
+"desMateria": "Educazione civica",
+"flgPresente": "S",
+"lezioneDocente": true,
+"desArgomento": "Ambiente e risorse",
+"desArgomentoProf": "Solo per il docente",
+"desCompiti": "Leggere il capitolo 2",
+"datCompiti": "2026-12-19"
+},
+{
+"pk": "lesson-network",
+"numOra": 2,
+"datGiorno": "2026-12-17",
+"desMateria": "Informatica",
+"flgPresente": "S",
+"desArgomento": "Sicurezza in rete"
+},
+{
+"pk": "cs",
+"numOra": 2,
+"desMateria": "Informatica",
+"datGiorno": "2026-12-17",
+"lezioneDocente": true,
+"flgPresente": "S"
+}
+]
+}
+},
+{
+"route": "events",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "events",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"id": "event-one",
+"startDate": "2026-12-17T10:20:00Z",
+"endDate": "2026-12-17T11:10:00Z",
+"calendarId": 2,
+"title": "Verifica di matematica",
+"description": "Esercizi e domande",
+"docente": "Mario Blu",
+"owner": true,
+"visible_to_families": true
+},
+{
+"id": "event-two",
+"startDate": "2026-12-17T12:15:00",
+"calendarId": 2,
+"title": "Ripasso",
+"docente": "Sofia Rosa",
+"owner": false,
+"visible_to_families": false
+}
+],
+"next_offset": 2
+}
+},
+{
+"route": "events",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17",
+"offset": 2
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "events",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"id": "event-three",
+"startDate": "2026-12-17T13:15:00",
+"title": "Incontro",
+"docente": "Sofia Rosa",
+"owner": false,
+"visible_to_families": null
+}
+]
+}
+},
+{
+"route": "students",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "students",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "s1",
+"cognome": "Rossi",
+"nome": "Anna"
+},
+{
+"pk": "s2",
+"cognome": "Verdi",
+"nome": "Leo"
+},
+{
+"pk": "s3",
+"cognome": "Bianco",
+"nome": "Mia"
+}
+]
+}
+},
+{
+"route": "class_teachers",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "class_teachers",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "t1",
+"nome": "Dario",
+"cognome": "Viola",
+"classiEMaterie": "Coordinatore · Sostegno"
+}
+]
+}
+},
+{
+"route": "attendance",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17",
+"period": 1
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "attendance",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "s1",
+"cognome": "Rossi",
+"nome": "Anna",
+"attendance_available": true,
+"assenzeGiorno": null,
+"hourly_attendance": [
+{
+"period": 1,
+"status": "present"
+}
+]
+},
+{
+"pk": "s2",
+"cognome": "Verdi",
+"nome": "Leo",
+"attendance_available": true,
+"assenzeGiorno": {
+"assente": true,
+"listaAssenze": [
+{
+"descrizioneEvento": "Assente"
+}
+]
+},
+"hourly_attendance": [
+{
+"period": 1,
+"status": "absent"
+}
+]
+},
+{
+"pk": "s3",
+"cognome": "Bianco",
+"nome": "Mia",
+"attendance_available": false,
+"assenzeGiorno": null,
+"hourly_attendance": [
+{
+"period": 1,
+"status": "unknown"
+}
+]
+}
+]
+}
+},
+{
+"route": "entry_reasons",
+"body": {},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "entry_reasons",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"codAssenza": "RG1",
+"desDescrizione": "Mezzi di trasporto"
+}
+]
+}
+},
+{
+"route": "lessons",
+"body": {
+"class_id": "cl1C",
+"start": "2026-09-01",
+"end": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "lesson_history",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "lesson-civic",
+"datGiorno": "2026-12-17",
+"numOra": 1,
+"desMateria": "Educazione civica",
+"flgPresente": "S",
+"lezioneDocente": true,
+"desArgomento": "Ambiente e risorse",
+"desArgomentoProf": "Solo per il docente",
+"desCompiti": "Leggere il capitolo 2",
+"datCompiti": "2026-12-19"
+},
+{
+"pk": "earlier",
+"datGiorno": "2026-12-10",
+"numOra": 2,
+"desMateria": "Informatica",
+"desArgomento": "Internet",
+"flgPresente": "S"
+}
+]
+}
+},
+{
+"route": "lessons",
+"body": {
+"class_id": "cl3B",
+"start": "2026-09-01",
+"end": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "lesson_history",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "another",
+"datGiorno": "2026-12-10",
+"numOra": 3,
+"desMateria": "Informatica",
+"desArgomento": "Logica",
+"flgPresente": "S"
+}
+]
+}
+},
+{
+"route": "journal",
+"body": {
+"class_id": "cl3B",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "journal",
+"source": "saved",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "old",
+"datGiorno": "2026-12-17",
+"numOra": 1,
+"desMateria": "Educazione civica",
+"flgPresente": "S",
+"lezioneDocente": true,
+"desArgomento": "Attività da una copia",
+"desArgomentoProf": "Solo per il docente",
+"desCompiti": "Leggere il capitolo 2",
+"datCompiti": "2026-12-19"
+}
+],
+"capturedAt": "2026-12-17T07:20:00Z"
+}
+},
+{
+"route": "events",
+"body": {
+"class_id": "cl3B",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "events",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": []
+}
+},
+{
+"route": "assessments",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "assessments",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "test",
+"date": "2026-12-09",
+"class_label": "1C",
+"subject_id": "inf",
+"subject": "Informatica",
+"description": "Reti e protocolli",
+"type": "written"
+}
+]
+}
+},
+{
+"route": "assessment_grades",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17",
+"subject_id": "inf",
+"assessment_id": "test"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "assessment_grades",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": {
+"assessment": {
+"pk": "test",
+"date": "2026-12-09",
+"class_label": "1C",
+"subject_id": "inf",
+"subject": "Informatica",
+"description": "Reti e protocolli",
+"type": "written"
+},
+"students": [
+{
+"surname": "Rossi",
+"name": "Anna",
+"student_id": "s1",
+"grade": {
+"code": "8"
+},
+"grade_status": "recorded"
+},
+{
+"surname": "Verdi",
+"name": "Leo",
+"student_id": "s2",
+"grade": null,
+"grade_status": "ungraded"
+},
+{
+"surname": "Bianco",
+"name": "Mia",
+"student_id": "s3",
+"grade": null,
+"grade_status": "not_returned"
+}
+]
+}
+}
+},
+{
+"route": "receptions",
+"body": {
+"start": "2026-12-17",
+"end": "2026-12-31"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "receptions",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"id": "r",
+"date": "2026-12-18",
+"start": "10:00",
+"end": "11:00",
+"capacity": 4,
+"bookings": 2,
+"active": true,
+"periodic": true,
+"location": "Aula 1"
+}
+]
+}
+},
+{
+"route": "noticeboard",
+"body": {},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "noticeboard",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "notice",
+"datPubblicazione": "2026-12-14",
+"desMessaggio": "Calendario degli scrutini",
+"desMittente": "Segreteria",
+"datScadenza": "2026-12-20",
+"numAllegati": 1
+}
+]
+}
+},
+{
+"route": "notice_detail",
+"body": {
+"message_id": "notice"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "notice_detail",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": {
+"message": {
+"pk": "notice",
+"datPubblicazione": "2026-12-14",
+"desMessaggio": "Calendario degli scrutini",
+"desMittente": "Segreteria",
+"datScadenza": "2026-12-20",
+"numAllegati": 1
+},
+"attachments": [
+{
+"desFile": "Calendario.pdf"
+}
+]
+}
+}
+},
+{
+"route": "timetable",
+"body": {},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "timetable",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"descrizione": "Primo periodo",
+"dtInizio": "2026-09-10",
+"dtFine": "2027-01-30",
+"lessons": [
+{
+"pkClasse": "cl1C",
+"numClasse": 1,
+"desSezione": "C",
+"numGiorno": 4,
+"numOra": 1,
+"desMateria": "Informatica"
+}
+]
+}
+]
+}
+},
+{
+"route": "school_schedule",
+"body": {},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"schedule": {
+"bells": [
+{
+"first": 1,
+"last": 1,
+"start": "08:30",
+"end": "09:20"
+},
+{
+"first": 2,
+"last": 2,
+"start": "09:20",
+"end": "10:10"
+}
+],
+"timezone": "Europe/Rome",
+"closed": [
+"2026-12-25"
+]
+}
+}
+},
+{
+"route": "colleague_journal",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "colleague_journal",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"datGiorno": "2026-12-17",
+"numOra": 1,
+"lezioneDocente": false,
+"nominativoDocente": "Docente sud",
+"flgPresente": "S",
+"materia": "Laboratorio",
+"desArgomento": "Reti locali"
+}
+]
+}
+},
+{
+"route": "signature_subjects",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17",
+"period": 2
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "signature_subjects",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"subject_id": "civic",
+"subject": "Educazione civica"
+}
+]
+}
+},
+{
+"route": "shared_assessments",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "shared_assessments",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"pk": "itp",
+"date": "2026-12-17",
+"subject": "Laboratorio",
+"subject_id": "lab",
+"type": "practical",
+"own": false,
+"teacher": "Docente sud",
+"description": "Prova di laboratorio"
+}
+]
+}
+},
+{
+"route": "shared_grades",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17",
+"assessment_id": "itp",
+"subject_id": "lab"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "shared_grades",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": {
+"assessment": {
+"pk": "itp",
+"date": "2026-12-17",
+"subject": "Laboratorio",
+"subject_id": "lab",
+"type": "practical",
+"own": false,
+"teacher": "Docente sud",
+"description": "Prova di laboratorio"
+},
+"students": [
+{
+"surname": "Verdi",
+"name": "Ada",
+"grade_status": "recorded",
+"grade": {
+"code": "7",
+"type": "V"
+}
+}
+]
+}
+}
+},
+{
+"route": "oral_marks",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17"
+},
+"response": {
+"school": {
+"schoolName": "Liceo Sud",
+"schoolCode": "LAB02",
+"schoolYear": 2026
+},
+"kind": "oral_marks",
+"source": "live",
+"checkedAt": "2026-12-17T08:12:00Z",
+"data": [
+{
+"date": "2026-12-17",
+"subject": "Laboratorio",
+"surname": "Verdi",
+"name": "Ada",
+"code": "8",
+"own": false,
+"teacher": "Docente sud"
+}
+]
+}
+}
+]
+}
+},
+"examples": [
+{
+"connection": "nord",
+"route": "classes",
+"body": {
+"date": "2026-12-17"
+}
+},
+{
+"connection": "nord",
+"route": "events",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17"
+}
+},
+{
+"connection": "sud",
+"route": "classes",
+"body": {
+"date": "2026-12-17"
+}
+},
+{
+"connection": "sud",
+"route": "events",
+"body": {
+"class_id": "cl1C",
+"date": "2026-12-17"
+}
+}
+]
 }

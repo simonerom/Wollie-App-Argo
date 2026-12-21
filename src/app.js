@@ -145,9 +145,25 @@ function edit(title,action,args,build) {
   popup.scrollTop=0;
 }
 popup.onclose=()=>{submit.onclick=null;fields.replaceChildren()};
+function addHour(num,lesson){
+  const action=lesson?'switch_lesson':'add_signed_lesson';
+  const args={...base(),period:num};
+  return wait(async()=>{
+    const res=await query('signature_subjects',args);
+    if(res.source!=='live')throw Error();
+    if(!res.data.length){status.textContent='Nessuna materia aggiuntiva disponibile.';return}
+    if(lesson)args.lesson_id=lesson.pk;
+    edit(lesson?'Cambia firma':'Aggiungi e firma',action,args,()=>{
+      note(join(num+'ª ora in presenza',lesson&&'Rimuovi la firma di '+subject(lesson)+' solo dopo la verifica della nuova firma.'));
+      field('Materia da firmare','subject_id',[['','Scegli…'],...res.data.map(m=>[m.subject_id,m.subject])]);
+      return f=>f;
+    });
+  });
+}
 function lesson(r,live){
+
   const title=join(r.numOra+'ª ora',subject(r));
-  const box=card(title,null,r.desArgomento);
+  const box=card(title,r.lezioneDocente===false?r.nominativoDocente||'Collega':null,r.desArgomento);
   const signed=r.flgPresente==='S';
   mark(row(box),signed?'Firmata':r.flgPresente==='N'?'Non firmata':'Firma da verificare',signed?'green':'');
   for(const suffix of ['','2','3']){
@@ -160,7 +176,21 @@ function lesson(r,live){
     if(r.desArgomentoProf)node(priv,'p',r.desArgomentoProf);
     if(r.desCompitiProf)node(priv,'p','Compiti · '+r.desCompitiProf);
   }
-  if(!live||!signed||!r.pk)return;
+  if(!live||!r.pk||r.lezioneDocente!==true)return;
+  const toggle=signed?'unsign_lesson':'sign_lesson';
+  if(can(toggle)&&(signed||r.flgPresente==='N')){
+    if([r.desArgomento,r.desArgomentoProf,r.desCompiti,r.desCompitiProf,r.desCompiti2,r.desCompiti3].some(Boolean)){
+      node(box,'small','Per proteggere i contenuti, modifica la firma in didUP.');
+    }else{
+      const controls=row(box), label=signed?'Togli firma':'Firma';
+      button(controls,label,()=>edit(label,toggle,{...base(),period:r.numOra,lesson_id:r.pk},()=>{
+        note(join(title,signed&&'La lezione resta nel registro.'));
+        return ()=>({});
+      }));
+      if(signed&&can('switch_lesson'))button(controls,'Cambia firma',()=>addHour(r.numOra,r));
+    }
+  }
+  if(!signed)return;
   const args={...base(),lesson_id:r.pk};
   const bar=row(box);
   const scopeMode=()=>field('Modalità','mode',[['append','Aggiungi al testo'],['replace','Sostituisci il testo']]);
@@ -356,12 +386,28 @@ function attendance(items) {
     if(a?.listaFuoriClasse?.length)node(c,'small',a.listaFuoriClasse.map(v=>join(v.desDescrizione,v.oraDa,v.oraA)).join('\n'));
   }
 }
-function marks(data) {
-  node(view,'small','Prove scritte e pratiche entro la data scelta. Inserisci nuovi voti da una lezione firmata in Registro.');
+function more(root,title,route,render){
+  const btn=button(root,title,()=>wait(async()=>{
+    const res=await query(route,base());
+    if(res.source!=='live')throw Error();
+    if(!res.data.length)node(view,'aside',title+' · Nessun dato visibile.');
+    else render(res.data);
+    btn.remove();
+  }));
+}
+function marks(data,shared=false) {
+  if(!shared){
+    const controls=row(view);
+    more(controls,'Prove dei colleghi','shared_assessments',list=>marks(list,true));
+    more(controls,'Orali del giorno','oral_marks',list=>{
+      for(const r of list)card(join(r.surname+' '+r.name,r.code),join(r.subject,r.own?'Tu':r.teacher||'Autore non indicato'));
+    });
+    node(view,'small','Prove scritte e pratiche entro la data scelta. Sono visibili solo i dati condivisi da didUP.');
+  }else node(view,'h2','Prove dei colleghi');
   for(const r of data) {
-    const box=card(r.description||r.subject,join(stamp(r.date),r.subject,r.type==='written'?'Scritta':'Pratica'));
+    const box=card(r.description||r.subject,join(stamp(r.date),r.subject,r.type==='written'?'Scritta':'Pratica',shared&&(r.teacher||'Collega')));
     button(box,'Vedi voti',()=>wait(async()=>{
-      const res=await query('assessment_grades',{...base(),subject_id:r.subject_id,assessment_id:r.pk});
+      const res=await query(shared?'shared_grades':'assessment_grades',{...base(),subject_id:r.subject_id,assessment_id:r.pk});
       if(res.source!=='live')throw Error();
       const names=res.data.students.map(v=>join(v.surname+' '+v.name,v.grade_status==='recorded'?v.grade.code:v.grade_status==='ungraded'?'Senza voto':'Dato non restituito'));
       node(box,'p',names.join('\n')||'Nessun voto disponibile.');
@@ -470,8 +516,20 @@ function load(refresh=false,pick=''){
     const args=classPage?base():{};
     if(page==='attendance')args.period=period;
     const res=await query(page,args),data=res.data,live=origin(res);
-    if(page==='journal')data.forEach(r=>lesson(r,live));
-    if(page==='journal'&&live&&can('lesson_topic')&&!data.some(r=>r.flgPresente==='S'))node(view,'small','Per proporre modifiche serve una lezione firmata in didUP.');
+    if(page==='journal'){
+      if(live){
+        const controls=row(view);
+        more(controls,'Firme e argomenti dei colleghi','colleague_journal',list=>{
+          node(view,'h2','Colleghi');
+          for(const r of list)lesson(r,false);
+        });
+        if(can('add_signed_lesson')){
+          const num=field('Ora','newPeriod',Array.from({length:24},(_,i)=>[i+1,(i+1)+'ª']),true,'',controls);
+          button(controls,'Aggiungi e firma',()=>addHour(Number(num.value)));
+        }
+      }
+      data.forEach(r=>lesson(r,live));
+    }
     if(page==='events')agenda(data,live);
     if(page==='attendance')attendance(data);
     if(page==='assessments')marks(data);

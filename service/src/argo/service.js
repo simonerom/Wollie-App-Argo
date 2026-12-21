@@ -73,7 +73,7 @@ export function createArgoService(deps) {
         if (kind !== 'receptions') {
             const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(new Date(deps.now()));
             if (day(scope.date) > today)
-                throw new ArgoError('invalid_input', 'Select today or an earlier assessment date.');
+                throw new ArgoError('invalid_input', 'Select today or an earlier register date.');
         }
         const base = { school: context(s), kind, scope, capturedAt: null };
         try {
@@ -135,6 +135,17 @@ export function createArgoService(deps) {
         },
         students: (id, pk, date) => classRead(id, 'students', { classPk: text(pk, 200), date: day(date) }, date, r => r.students(pk)),
         receptions: (id, from, to) => liveRead(id, 'receptions', { from: day(from), to: day(to) }, r => r.receptions(from, to)),
+        signatureSubjects: (id,pk,date,period) => liveRead(id,'signature_subjects',
+            {classPk:text(pk,200),date:day(date),period},async r=>(await r.freePeriod(pk,date,period)).subjects),
+        colleagueJournal: (id,pk,date) => liveRead(id,'colleague_journal',{classPk:text(pk,200),date:day(date)},async r=>{
+            if (!(await r.classes(date)).some(c=>c.pk === pk)) throw new ArgoError('permission','Select a class of this school.');
+            return r.colleagueJournal(pk,date);
+        }),
+        sharedAssessments: (id,pk,date) => liveRead(id,'shared_assessments',{classPk:text(pk,200),date:day(date)},r=>r.assessments(pk,date,true)),
+        sharedGrades: (id,pk,date,subjectId,assessmentId) => liveRead(id,'shared_grades',
+            {classPk:text(pk,200),date:day(date),subjectId:recordId(subjectId),assessmentId:recordId(assessmentId)},
+            r=>r.assessmentGrades(pk,date,subjectId,assessmentId,true)),
+        oralMarks: (id,pk,date) => liveRead(id,'oral_marks',{classPk:text(pk,200),date:day(date)},r=>r.oralMarks(pk,date)),
         assessments: (id, pk, date) => liveRead(id, 'assessments', { classPk: text(pk, 200), date: day(date) }, r => r.assessments(pk, date)),
         assessmentGrades: (id, pk, date, subjectId, assessmentId) => liveRead(id, 'assessment_grades', { classPk: text(pk, 200), date: day(date), subjectId: recordId(subjectId), assessmentId: recordId(assessmentId) }, r => r.assessmentGrades(pk, date, subjectId, assessmentId)),
         attendance: (id, pk, date, period) => {

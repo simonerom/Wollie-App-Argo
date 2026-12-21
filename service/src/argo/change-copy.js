@@ -1,3 +1,4 @@
+import { signatureKinds } from './signatures.js';
 import { receptionSummary } from './reception-copy.js';
 import { reviewedPlan } from './grades.js';
 import { classroomText } from './classroom-copy.js';
@@ -36,6 +37,33 @@ export function publicChange(saved, lang = 'en') {
     const message = recovery ?? (saved.state === 'prepared' ? w.pending : saved.state === 'executing' || saved.state === 'sent' ? w.working : saved.state === 'failed' ? failure : w[saved.state]);
     const outcome = { reason, blocking_operation_id: saved.result.blocking_operation_id ?? null,
         ...(saved.state === 'unknown' ? { review_instruction: recoveryWords.review[index] } : {}) };
+    if (signatureKinds.has(a.kind)) {
+        const wording = {
+            sign_lesson:['Sign lesson','Firma la lezione','Signer le cours','Stunde unterschreiben','Firmar clase'],
+            unsign_lesson:['Remove only my signature','Togli solo la mia firma','Retirer ma signature','Meine Unterschrift entfernen','Quitar solo mi firma'],
+            add_signed_lesson:['Add and sign in person','Aggiungi e firma in presenza','Ajouter et signer en présentiel','Präsenzstunde hinzufügen und unterschreiben','Añadir y firmar clase presencial'],
+            switch_lesson:['Change signature','Cambio di firma','Changer la signature','Unterschrift ändern','Cambiar firma'],
+        };
+        const steps = a.kind === 'switch_lesson' ? [
+            '1. '+wording.add_signed_lesson[index]+' · '+p.expected.to,
+            '2. '+wording.unsign_lesson[index]+' · '+p.expected.from,
+            ['Step 2 requires a verified new signature. Both may remain signed.',
+             'Il secondo passaggio richiede la verifica della nuova firma. Se si interrompe, possono restare entrambe le firme.',
+             'Après vérification de la nouvelle signature. Les deux signatures peuvent rester.',
+             'Erst nach Prüfung der neuen Unterschrift. Beide können bestehen bleiben.',
+             'Solo tras verificar la firma nueva. Pueden quedar las dos firmas.'][index]
+        ] : [p.expected.to ?? p.expected.from];
+        const summary = [wording[a.kind][index],p.school.schoolName+' · '+p.school.schoolCode,
+            p.classLabel+' · '+a.date+' · '+w.period+' '+a.period,...steps].join('\n');
+        const both = reason === 'both_signed' || reason === 'removal_unverified';
+        return {operation_id:p.id,school:p.school,class_label:p.classLabel,kind:a.kind,state:saved.state,
+            summary, message:both ? ['Both signatures were observed. Check didUP before any further changes.',
+                'Ho rilevato entrambe le firme. Controlla in didUP prima di chiedere altre modifiche.',
+                'Les deux signatures ont été observées. Vérifiez didUP.',
+                'Beide Unterschriften wurden gesehen. Bitte didUP prüfen.',
+                'Se han observado ambas firmas. Revisa didUP.'][index] : message,
+            ...outcome,ok:saved.state === 'applied',expires_at:p.expiresAt};
+    }
     if (a.kind === 'record_grades') {
         const rows = p.before.rows.map(r => ({ name: r.name, grade: r.code }));
         const heading = [p.school.schoolName, p.classLabel, p.before.subject, a.date, w.period + ' ' + p.before.period].join(' · ');

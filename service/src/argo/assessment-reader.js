@@ -38,7 +38,7 @@ export function assessmentReader(read, school) {
         }
         return { cls, subjects };
     }
-    async function list(cls, subject, date) {
+    async function list(cls, subject, date, colleagues=false) {
         const classiMaterie = [{ pk: cls.pk, pkMateria: subject.pk }];
         const response = await read('assessment_list', { classiMaterie });
         if (!object(response))
@@ -52,11 +52,11 @@ export function assessmentReader(read, school) {
                 || typeof row.provaDelDocente !== 'boolean')
                 return malformed();
             const on = day(row.datGiorno);
-            if (!row.provaDelDocente || on > date)
+            if (row.provaDelDocente === colleagues || on > date)
                 continue;
             if (typeof row.desProva !== 'string' && row.desProva !== null)
                 return malformed();
-            result.push({ raw: row, view: { pk, date: on, class_label: [cls.desDenominazione, cls.desSezione].filter(v => typeof v === 'string').join(''), description: row.desProva, subject_id: recordId(subject.pk),
+            result.push({ raw: row, view: { pk, ...(colleagues ? {own:false, teacher:row.nominativoDocente ? text(row.nominativoDocente,300) : null} : {}), date: on, class_label: [cls.desDenominazione, cls.desSezione].filter(v => typeof v === 'string').join(''), description: row.desProva, subject_id: recordId(subject.pk),
                     subject: text(subject.desDescrizione), type: row.codVotoPratico === 'P' ? 'practical' : 'written' } });
         }
         return result;
@@ -92,25 +92,58 @@ export function assessmentReader(read, school) {
             const tests = (await list(cls, subject, date)).filter(t => t.view.date === date);
             return { roster, attendance, codes, tests, weighted: oral.mediaPesata, subject: text(subject.desDescrizione) };
         },
-        async assessments(classId, date) {
+        async oralMarks(classId, date) {
+            const {cls, subjects} = await context(classId,date);
+            const marks = [];
+            for (const subject of subjects) {
+                const classiMaterie = [{pk:classId,pkMateria:subject.pk}];
+                const roster = new Map();
+                for (const student of rows(await read('students',{classiMaterie}))) {
+                    const pk = recordId(student.pk);
+                    if (roster.has(pk) || student.pkclasse !== classId || student.pkMateria !== subject.pk
+                        || student.numAnno !== school.schoolYear || !sameKey(student.prgScuola,cls.prgScuola)) return malformed();
+                    roster.set(pk,student);
+                }
+                const result = await read('oral_grades',{classiMaterie,data:date,numOra:1,dataInizio:date,dataFine:date,pkregistro:classId});
+                const seen = new Set();
+                for (const row of rows(result?.valutazioni)) {
+                    const student = roster.get(recordId(row.pkAlunno));
+                    if (!student || seen.has(row.pkAlunno) || row.pkclasse !== classId) return malformed();
+                    seen.add(row.pkAlunno);
+                    for (const v of rows(row.valutazioni)) {
+                        if (v.codTipo !== 'V' || day(v.datGiorno) !== date) continue;
+                        const expected = {prgAlunno:student.prgAlunno,prgScheda:student.prgScheda,
+                            prgMateria:subject.prgMateria,prgScuola:cls.prgScuola,numAnno:school.schoolYear,prgClasse:cls.prgClasse};
+                        if (Object.entries(expected).some(([k,id])=>v[k] != null && !sameKey(v[k],id))) return malformed();
+                        marks.push({date,subject:text(subject.desDescrizione),surname:text(student.cognome,300),
+                            name:text(student.nomeCarrieraAlias || student.nome,300),code:text(v.codCodice,100),
+                            own:typeof v.valutazioneDocente === 'boolean' ? v.valutazioneDocente : null,
+                            teacher:v.nominativoDocente ? text(v.nominativoDocente,300) : null});
+                        if (marks.length > 20000) return malformed();
+                    }
+                }
+            }
+            return marks;
+        },
+        async assessments(classId, date, colleagues=false) {
             const { cls, subjects } = await context(classId, date);
             const result = [];
             for (const subject of subjects) {
-                const items = await list(cls, subject, date);
+                const items = await list(cls, subject, date, colleagues);
                 if (result.length + items.length > 20_000)
                     return malformed();
                 result.push(...items.map(item => item.view));
             }
             return result.sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(a.pk).localeCompare(String(b.pk)));
         },
-        async assessmentGrades(classId, date, subjectId, assessmentId) {
+        async assessmentGrades(classId, date, subjectId, assessmentId, colleagues=false) {
             const { cls, subjects } = await context(classId, date);
             const subject = subjects.find(s => s.pk === recordId(subjectId));
             if (!subject)
                 throw new ArgoError('permission', 'Select a subject taught in this class.');
-            const test = (await list(cls, subject, date)).find(item => item.view.pk === recordId(assessmentId));
+            const test = (await list(cls, subject, date, colleagues)).find(item => item.view.pk === recordId(assessmentId));
             if (!test)
-                throw new ArgoError('permission', 'Select one of your recorded assessments in this class and subject.');
+                throw new ArgoError('permission', 'Select a visible assessment in this class, subject and author scope.');
             const classiMaterie = [{ pk: classId, pkMateria: subjectId }];
             const roster = new Map();
             for (const student of rows(await read('students', { classiMaterie }))) {
@@ -120,7 +153,7 @@ export function assessmentReader(read, school) {
                 roster.set(pk, student);
             }
             const detail = await read('assessment_detail', { classiMaterie, pkprova: assessmentId, numOra: 1 });
-            if (!object(detail))
+            if (!object(detail) || (detail.prova?.pk != null && detail.prova.pk !== assessmentId))
                 return malformed();
             const seen = new Set();
             const grades = [];
@@ -142,7 +175,7 @@ export function assessmentReader(read, school) {
                     grade = { code: text(v.codCodice, 100), type: text(v.codTipo, 30) };
                 }
                 grades.push({ student_id: id, surname: text(student.cognome, 300), name: text(student.nomeCarrieraAlias || student.nome, 300),
-                    grade_status: grade ? 'recorded' : v === null ? 'ungraded' : 'not_returned', grade });
+                    grade_status: grade ? 'recorded' : v === null && !colleagues ? 'ungraded' : 'not_returned', grade });
             }
             return { assessment: test.view, students: grades };
         },
