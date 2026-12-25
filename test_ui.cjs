@@ -146,6 +146,8 @@ async function exercise(browser,width){
   await jump('noticeboard');
   await button('Allegati · 1').click();
   await visible('Calendario.pdf');
+  await visible('Tocca Allegati della bacheca');
+  assert.match(await window.locator('#status').textContent(), /shortcut · attachments/);
   assert.equal(new Set(records.map(x=>x.operation)).size,13);
   assert(await bounds());
   assert.deepEqual(failures,[]);

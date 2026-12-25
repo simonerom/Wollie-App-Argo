@@ -1,14 +1,16 @@
 # Argo for Wollie
 
+**Version 0.4.1** supports native settings shortcuts in SDK 0.7.1. To access notice attachments, select a notice with files and choose the trusted shortcut. Any login and file access happens outside the mini app.
+
 Argo is a standalone teacher workspace with an Italian interface. It uses the public **mini/service-v1** contract and requires a compatible Wollie client, a server with the Argo service enabled over HTTPS and at least one linked school. This project has no affiliation with Argo Software.
 
 ## Version and installation
 
-Argo 0.4.0 requires Wollie server 0.7.14 or later with Argo service 0.4.0 enabled. Update the server before installing the mini app. On earlier servers keep your current package.
+Argo 0.4.1 requires Wollie server 0.7.22 or later with Argo service 0.4.0 enabled. Update the server before installing the mini app. On earlier servers keep your current package.
 
-[**Install Argo 0.4.0 in Wollie**](https://simonerom.github.io/Wollie-releases/install/#simonerom/Wollie-App-Argo/0.4.0) · [Download the signed package](https://github.com/simonerom/Wollie-App-Argo/releases/download/v0.4.0/app.wollie) · [SDK 0.7.0](https://github.com/simonerom/Wollie-SDK/tree/v0.7.0)
+[**Install Argo 0.4.1 in Wollie**](https://simonerom.github.io/Wollie-releases/install/#simonerom/Wollie-App-Argo/0.4.1) · [Download the signed package](https://github.com/simonerom/Wollie-App-Argo/releases/download/v0.4.1/app.wollie) · [SDK 0.7.1](https://github.com/simonerom/Wollie-SDK/tree/v0.7.1)
 
-Use Wollie build 200 or later and a compatible HTTPS server offering `mini/service-v1` with Argo enabled. Managed Cloud currently allows consultation only. For the manual path choose **Apps → Discover → Install from GitHub**, enter `simonerom/Wollie-App-Argo` and select `0.4.0`. Check the green verification badge and permissions, then select the schools this installation may use.
+Use Wollie build 208 or later and a compatible HTTPS server offering `mini/service-v1` with Argo enabled. Managed Cloud currently allows consultation only. For the manual path choose **Apps → Discover → Install from GitHub**, enter `simonerom/Wollie-App-Argo` and select `0.4.1`. Check the green verification badge and permissions, then select the schools this installation may use.
 
 For an in-place upgrade of the [0.2.0 read-only agenda](https://github.com/simonerom/Wollie-App-Argo/releases/tag/v0.2.0), use the same repository and teacher profile. Resolve outstanding requests before updating or disabling the app. A local package import has a separate installation identity.
 
@@ -35,7 +37,7 @@ Select the school, class and date in the top panel. Scroll the section bar horiz
 
 **Shared records.** Open **Firme e argomenti dei colleghi** for the selected day. In Voti, use **Prove dei colleghi** or **Orali del giorno**. Only records supplied to the connected teacher by didUP can appear. A missing result says nothing about whether a colleague entered a grade. Personal notes of other teachers are excluded.
 
-Use the built-in **Argo completa** workspace for account authorization, attachment downloads, recovery exports and the existing native views. The host retains its own chat tools and recovery process. A saved copy appears with its capture time. Refresh the live source before preparing changes.
+Use **Argo → App settings** for school connections, personal labels, bell times on self-hosted servers, notice attachments and recovery exports. The host retains its own chat tools and recovery process. A saved copy appears with its capture time. Refresh the live source before preparing changes.
 
 ## Develop without the Wollie host repository
 
@@ -70,4 +72,4 @@ The `legacy/` directory contains the previous 0.2.0 implementation and its origi
 
 ## Server component
 
-This version requires client 200 or later, host 0.7.14 or later and service API 1, schema 1. The three-file mini app and the [reviewed service](service/README.md) build separately. Updating the mini app never replaces a server component. Existing connections, data and confirmation history stay with the same profile.
+This version requires client 208 or later, host 0.7.22 or later and service API 1, schema 1. The three-file mini app and the [reviewed service](service/README.md) build separately. Updating the mini app never replaces a server component. Existing connections, data and confirmation history stay with the same profile.

@@ -425,7 +425,12 @@ function notices(data){
       const res=await query('notice_detail',{message_id:r.pk});
       node(box,'small',res.source==='live'?'Da didUP':'Copia salvata');
       node(box,'p',res.data.attachments.map(x=>x.desFile).join('\n'));
-      node(box,'small','Per aprirli usa il registro completo in Wollie.');
+      try {
+        await api.requestSettings(school.value,'attachments');
+        node(box,'small','Tocca Allegati della bacheca in alto per aprirli in Wollie.');
+      } catch {
+        node(box,'small','Apri le impostazioni di Argo in Wollie e scegli Allegati della bacheca.');
+      }
       box.querySelector('button').remove();
     }));
   }
